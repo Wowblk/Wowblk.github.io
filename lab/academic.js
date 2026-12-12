@@ -15,7 +15,8 @@ function translate(){
   $('.signature span').lang=cn?'en':'zh';
   lang.textContent=cn?'EN':'中文';
   lang.lang=cn?'en':'zh';
-  $('.intro img').alt=cn?'轮式机器人与四足机器人沿着不同路径接近交汇点。':'A rover and a quadruped approaching the intersection of two paths.';
+  $('.portrait').alt=cn?'冼震声':'Zhensheng Xian';
+  $('.robots').alt=cn?'轮式机器人与四足机器人沿着不同路径接近交汇点。':'A rover and a quadruped approaching the intersection of two paths.';
   $('nav').setAttribute('aria-label',cn?'导航':'Navigation');
   $('#demo svg').setAttribute('aria-label',cn?'两台机器人先后通过同一个路口。':'Two robots take turns crossing an intersection.');
   time.setAttribute('aria-label',cn?'时间':'Time');

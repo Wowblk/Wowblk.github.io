@@ -17,15 +17,16 @@ nav{gap:clamp(24px,2.6vw,36px)}
 #lang{border-left:1px solid var(--line);padding-left:clamp(15px,2.6vw,36px)}
 .desk{border:1px solid #acb6be;border-radius:8px;gap:8px;padding:7px 14px;font-size:14px}
 .desk:hover{border-color:var(--navy);background:var(--navy);color:white}
-.intro{display:grid;grid-template-columns:51% 49%;gap:0;align-items:center;padding:clamp(55px,6.2vw,90px) 0}
+.intro{display:grid;grid-template-columns:17.5% 44% 1fr;gap:3%;align-items:center;padding:clamp(55px,6.2vw,90px) 0}
 .eyebrow,.status{gap:12px;text-transform:uppercase;font:600 13px/1.5 var(--mono);letter-spacing:.107em;color:var(--accent)}
 .eyebrow:before{content:"";width:32px;height:2px;background:currentColor}
 h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
-h1{font-size:clamp(46px,5.33vw,77px);letter-spacing:-.056em;line-height:1.1;margin:18px 0 21px}
+h1{font-size:clamp(40px,4.65vw,69px);letter-spacing:-.056em;line-height:1.1;margin:18px 0 21px}
 :lang(zh) h1{letter-spacing:.05em}
-.intro img{display:block;width:104%;height:auto;mix-blend-mode:multiply}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:50% 12%;border:1px solid #e4e4de;border-radius:12px}
+.robots{display:block;width:105%;height:auto;mix-blend-mode:multiply}
 p{color:var(--text)}
-.summary{font-size:clamp(17px,1.45vw,20px);line-height:1.61;max-width:49ch;padding-right:18px;text-wrap:pretty}
+.summary{font-size:clamp(17px,1.45vw,20px);line-height:1.61;max-width:49ch;text-wrap:pretty}
 .git{font-size:16px;gap:10px;font-weight:600;width:fit-content;margin-top:26px}
 .git span,li span{font-size:1.03em;color:var(--accent)}
 section{border-top:1px solid var(--line);display:grid;grid-template-columns:25% 1fr;padding:46px 0 52px}
@@ -59,8 +60,9 @@ html[lang=zh-CN] .signature span{font-size:19px;letter-spacing:-.035em}
 html[lang=zh-CN] .eyebrow,html[lang=zh-CN] .status{font-size:15px}
 @media(max-width:910px){
  body{width:90%;font-size:16px}
- .intro{padding-block:52px}
- .intro img{width:102%}
+ .intro{padding-block:52px;grid-template-columns:22% 1fr;column-gap:5%;row-gap:0}
+ .robots{width:88%;grid-column:1;grid-row:2;justify-self:center;margin-top:8px}
+ .bio{grid-column:2;grid-row:1/3}
  .summary{font-size:16px}
  section{grid-template-columns:23% 1fr}
 }
@@ -72,11 +74,18 @@ html[lang=zh-CN] .eyebrow,html[lang=zh-CN] .status{font-size:15px}
  nav{width:100%;order:5;gap:26px;padding-top:6px}
  #lang{padding:0;border:0}
  .desk{font-size:13px;padding:6px 10px;gap:5px}
- .intro{display:flex;flex-direction:column;padding:41px 0 24px;align-items:flex-start}
- h1{font-size:clamp(39px,11.2vw,58px);margin:14px 0 16px}
- .intro img{width:min(100%,410px);align-self:center;margin-top:4px}
+ .intro{grid-template-columns:clamp(62px,18vw,84px) 1fr;column-gap:16px;padding:36px 0 24px}
+ .bio{display:contents}
+ .portrait{grid-row:1/3;aspect-ratio:9/10;align-self:center;border-radius:9px}
+ .intro .eyebrow{align-self:end;letter-spacing:.05em;gap:8px}
+ .intro .eyebrow:before{width:18px}
+ .intro .summary,.intro .git,.robots{grid-column:1/-1}
+ .robots{grid-row:auto}
+ h1{font-size:clamp(29px,8.7vw,54px);margin:6px 0 0;align-self:start}
+ .intro .summary{margin-top:19px}
+ .robots{width:min(100%,410px);align-self:center;margin-top:4px}
  .summary{padding:0}
- .eyebrow{font-size:12px}
+ .eyebrow{font-size:clamp(10px,2.9vw,12px)}
  .git{margin-top:16px;font-size:15px}
  section{display:block;padding:31px 0 35px}
  h2{margin-bottom:20px;font-size:32px}
@@ -101,8 +110,10 @@ html[lang=zh-CN] .eyebrow,html[lang=zh-CN] .status{font-size:15px}
  body{width:100%;color:#000;background:white;font-size:10pt}
  header,footer,details,.more,.skip,.intro .git{display:none}
  h1{font-size:35pt}
- .intro{display:grid;grid-template-columns:61% 39%;padding:10pt 0 15pt}
- .intro img{width:100%}
+ .intro{display:grid;grid-template-columns:68pt auto;gap:18pt;padding:10pt 0 15pt}
+ .portrait{width:68pt;grid-row:auto}
+ .bio{display:block;grid-area:auto}
+ .robots{display:none}
  .summary,.interest{font-size:11pt}
  section{padding:15pt 0;display:grid;grid-template-columns:21% 1fr;break-inside:avoid}
  .lead,article,h3,#contact .git{margin:6pt 0}
