@@ -8,12 +8,12 @@ const phrase=(sel,en,zh)=>$(sel).textContent=text(en,zh);
 const on=(el,state)=>el.setAttribute('aria-pressed',String(state));
 const current=()=>Math.max(0,channels.findIndex(s=>'#'+s.id===location.hash));
 const go=i=>{location.hash=channels[i].id};
-const names=['About','Research','Notes','Contact','Motion demo','中文','Zoom','Sound'];
-const labels=['简介','研究','笔记','联系','路径演示','EN','放大','声音'];
+const names=['About','Research','Notes','Contact'];
+const labels=['简介','研究','笔记','联系'];
 names.forEach((n,i)=>{
   const b=document.createElement('button');
-  b.tabIndex=-1;b.textContent='12345文+♪'[i];
-  b.onclick=()=>i<5?go(i):$('#'+['lang','zoom','audio'][i-5]).click();
+  b.tabIndex=-1;
+  b.onclick=()=>go(i);
   $('.deck').append(b);
 });
 all('[data-cn]').forEach(el=>el.dataset.en=el.textContent);
@@ -28,14 +28,14 @@ function controls(){
   on($('#audio'),sound);
   $('#audioIcon').setAttribute('d',sound?'M14 7q3 3 0 6m2-9q6 6 0 12':'m14 8 5 5m0-5-5 5');
   all('.deck button').forEach((b,i)=>{b.dataset.tip=text(names[i],labels[i]);b.classList.toggle('on',i===current())});
-  all('.rover,.arm').forEach(b=>b.dataset.tip=text('Motion demo','路径演示'));
+  all('.rover,.console,.touchpad').forEach(b=>b.dataset.tip=text('Motion demo','路径演示'));
   $('.lamp').dataset.tip=text('Desk lamp','台灯');$('.power').dataset.tip=text('Reading view','阅读模式');
 }
 function show(jump=true){
   const n=current();
   channels.forEach((s,i)=>s.hidden=!reader&&i!==n);
   all('nav a').forEach((a,i)=>{if(i===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  $('#ch').textContent='CH 0'+(n+1);
+  $('.glass').classList.toggle('home',n===0);
   if(reader){
     if(jump&&location.hash) channels[n].scrollIntoView();
   }else{
@@ -60,6 +60,15 @@ function view(){
   window.scrollTo(0,0);show(current()!==0);
 }
 function zoom(){if(!reader&&!phone.matches){body.classList.toggle('zoomed');controls()}}
+$('.touchpad').onclick=()=>go(4);
+const svgNS='http://www.w3.org/2000/svg';
+for(let k=0;k<46;k++){
+  const p=document.createElementNS(svgNS,'path');
+  p.setAttribute('d',`M-5 ${340+k*2} C 210 ${530-k*2}, 505 ${500+k*2}, 854 ${110+k*3.4}`);
+  p.setAttribute('opacity',.17+.26*Math.cos(k/10)**2);
+  p.setAttribute('stroke-width',k%12===0?1.45:.55);
+  $('#ribbon').append(p);
+}
 $('#lang').onclick=language;
 $('#view').onclick=$('.power').onclick=view;
 $('#zoom').onclick=zoom;
@@ -73,6 +82,7 @@ window.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(k>='1'&&k<='4'&&k.length===1) go(+k-1);
   if(k==='d')go(4);
+  if(!reader && (k==='arrowleft'||k==='arrowright')){e.preventDefault();go((current()+(k==='arrowleft'?3:1))%4)}
   if(k==='z')zoom();
   if(k==='m'&&!reader&&!phone.matches)toggleSound();
   if(k==='escape'){
@@ -142,7 +152,7 @@ function rain(t){
   ctx.strokeStyle='rgba(177,222,255,.29)';
   for(const {x,y,v} of drops){
     let h=110+(y+v*t)%430;
-    if((x>447&&x<1202)||(x>1350&&h<235)||(x>1250&&h>305)||(x<355&&h>380))continue;
+    if((x>402&&x<1268)||(x>1350&&h<235)||(x>1300&&h>225)||(x<355&&h>380))continue;
     ctx.beginPath();ctx.moveTo(x,h);ctx.lineTo(x+1,h-v*160);ctx.stroke();
   }
 }
@@ -152,23 +162,38 @@ function move(){
   $('#botA').setAttribute('transform','translate('+(13+294*progress(orange))+' 46)');
   $('#botB').setAttribute('transform','translate(160 '+(10+72*progress(!orange))+')');
 }
-let last=0,sec=-1;
+// Standard Gamepad mapping, polled only after a controller connects.
+let pad=null, held=[];
+window.addEventListener('gamepadconnected',e=>{if(e.gamepad.mapping==='standard'){pad=e.gamepad.index;held=e.gamepad.buttons.map(b=>b.pressed)}});
+window.addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index===pad)pad=null});
+function input(){
+  if(pad===null||!document.hasFocus())return;
+  const gp=navigator.getGamepads?.()[pad];
+  if(!gp)return;
+  const down=i=>gp.buttons[i]?.pressed&&!held[i];
+  if(!reader){
+    for(const [i,n] of [0,3,2,1].entries())if(down(i))go(n);
+    if(down(14)||down(4))go((current()+3)%4);
+    if(down(15)||down(5))go((current()+1)%4);
+    if(down(17)||down(9))go(4);
+  }
+  if(down(12)||down(13))(reader?window:$('#pages')).scrollBy(0,down(12)?-140:140);
+  held=gp.buttons.map(b=>b.pressed);
+}
+let last=0;
 function frame(now){
   requestAnimationFrame(frame);
   if(now-last<40)return;
   const delta=Math.min(90,now-last);last=now;
+  input();
   if(!reader){
     if(!reduced.matches){
       if(!phone.matches)rain(now);
-      if(phone.matches||current()===0)draw($(phone.matches?'.mini .art':'.artlink .art'),now);
+      if(phone.matches)draw($('.mini .art'),now);
     }
-    if(sec!==Math.floor(now/1000)){
-      sec=Math.floor(now/1000);
-      $('#clock').textContent=[Math.floor(sec/3600)%100,Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,'0')).join(':');
-    }
+
   }
   if(!paused&&(reader||current()===4)){elapsed+=delta;move()}
 }
 all('canvas.art').forEach(a=>draw(a,0));move();
 body.classList.add('ready');body.classList.remove('reader');show();requestAnimationFrame(frame);
-
