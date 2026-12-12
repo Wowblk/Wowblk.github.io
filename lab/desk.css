@@ -187,3 +187,93 @@ body.reader{background:#f6f4ee;color:#192632;color-scheme:light;overflow:auto}
 }
 @media(max-width:370px){:root{--pad:14px}.identity{font-size:16px}#lang{padding:5px 8px}}
 
+/* Three.js desktop and the alternate static scene share a DOM display. */
+.world{display:none;position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(transparent,#000 9% 92%,transparent)}
+#objectTip{pointer-events:none;position:fixed;z-index:10;padding:6px 14px;border-radius:18px;font:600 14px/1.3 Arial,sans-serif;color:#122341;background:#f5fbff;box-shadow:0 4px 25px #0007;transform:translate(-50%,-120%)}
+@media (min-aspect-ratio:13/10) and (width>850px) and (height>550px){
+  .webgl:not(.reader) .world{display:block}
+  .webgl:not(.reader) .scene{transform:translate(-50%,-50%);transition:none}
+  .webgl .back,.webgl #rain,.webgl .lit,.webgl .spot,.webgl .deck,.webgl #cases{display:none}
+  .webgl:not(.reader) .glass{transform:translateY(var(--dy,0%)) scale(var(--lens,1));box-shadow:0 0 2cqw #2570fb16}
+  body:not(.reader) .glass{cursor:zoom-in}
+  body.zoomed .glass{cursor:zoom-out}
+  #notes h2{display:inline}
+  #notes .return{float:right;margin:0}
+  body:not(.reader) #notes p{font-size:2cqw}
+}
+.boot{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 80%,#18469f,#040a1a 75%);letter-spacing:.26em;font-size:1.9cqw;animation:tune .2s ease-out}
+.boot img{width:9cqw;margin-bottom:2cqw;filter:drop-shadow(0 0 2cqw #55c5ff)}
+.boot i{background:white;margin-top:3.4cqw;width:27cqw;height:2px;box-shadow:0 0 12px #89e4ff;animation:startup 1s forwards;transform-origin:left}
+@keyframes startup{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.libhead,.shelf,.libfoot,.feature{display:flex;align-items:center}
+.libhead{justify-content:space-between;margin:.5cqw 0 2.9cqw}
+.libhead h2{font-size:3.5cqw;margin:0;letter-spacing:-.025em}
+#position{font:1.72cqw var(--mono);color:#c1dcfc}
+.shelf{gap:2.2cqw;padding:0 .9cqw}
+.cover{display:flex;position:relative;isolation:isolate;flex:1;flex-direction:column;justify-content:flex-end;aspect-ratio: .895;overflow:hidden;color:white;line-height:1.03;background:#081833;border-radius:1.1cqw;box-shadow:0 .65cqw 1.75cqw #02071c7f;transition:transform .2s,outline-color .2s;outline:solid .21cqw transparent;outline-offset:.41cqw}
+.cover:before,.cover:after{content:"";position:absolute;inset:0;z-index:-1}
+.cover:before{background:url(library.webp) left 36% / 300% auto no-repeat}
+.cover.two:before{background-position:50% 24%}
+.cover.three:before{background-position:right 32%}
+.cover:after{background:linear-gradient(transparent 46%,#0a10202b 58%,#040813db 98%);box-shadow:inset 0 0 0 1px #fff3;border-radius:inherit}
+.cover strong{display:block;font-size:3.32cqw;letter-spacing:.05em;margin:0 1.9cqw 2.1cqw;text-shadow:0 2px 8px #000}
+.two strong,.three strong{font-size:3.4cqw;letter-spacing:-.035em}
+.cover span{font-size:1.52cqw;letter-spacing:.04em;font-weight:600;color:#c2f6ff;margin:-1.35cqw 0 2cqw 2cqw}
+.cover span:before{content:'• ';color:#59f5ff}
+a.cover:hover,a.cover:focus-visible,.ready:not(.reader) .cover.selected{color:#fff;transform:scale(1.034);outline-color:#d8f6ff;box-shadow:0 0 1.9cqw #4585da99}
+.libfoot{gap:2.2cqw;font-size:1.97cqw;margin-top:2.7cqw}
+.libfoot span{margin-left:auto;color:#bad9ff;font-size:1.5cqw}
+#open{border-radius:6em;padding:.92cqw 2.1cqw;background:white;color:#071936;font-weight:600}
+#open:hover{background:#b5edff}
+.return{display:inline-block;font-size:1.97cqw;margin:0 0 2cqw;color:#cae6ff}
+.feature{gap:3.5cqw;align-items:center}
+.feature .cover{flex:0 0 27cqw;aspect-ratio:3/4}
+.feature .cover:after{background:transparent}
+.feature h2{font-size:3cqw;line-height:1.16;letter-spacing:-.025em}
+.feature p{font-size:2.12cqw;margin:1.8cqw 0}
+.feature small{margin-bottom:1.4cqw}
+.feature .links{font-size:1.9cqw}
+.reader .feature{display:block}
+.reader .feature .cover,.reader .libfoot,.reader #position,.reader .return,.reader .boot{display:none}
+.reader .feature h2{font-size:25px}
+.reader .feature p{font-size:18px}
+.reader .libhead{margin:0 0 20px}
+.reader .shelf{gap:15px;padding:0}
+.reader .cover{color:white;outline-color:transparent}
+.reader .cover strong{font-size:3.7cqw}
+.reader .cover span{font-size:2.5cqw}
+@media (max-aspect-ratio:13/10),(max-width:850px),(max-height:550px){
+  .libhead h2,:lang(zh) .libhead h2{font-size:clamp(23px,6.2cqw,32px);margin:0}
+  #position,.libfoot,.boot{display:none}
+  .return{font-size:15px;margin-bottom:18px}
+  .libhead,.reader .libhead{margin:10px 0 18px}
+  .shelf,.reader .shelf{display:grid;grid-template-columns:1fr 1fr;padding:0;gap:14px}
+  .shelf .cover{border-radius:11px;outline-offset:2px;outline-width:1px}
+  .shelf .cover:first-child{grid-column:span 2;aspect-ratio:1.95}
+  .shelf .cover strong,.reader .shelf .cover strong{font-size:clamp(18px,5.4cqw,32px);margin:12px}
+  .shelf .cover:first-child strong,.reader .shelf .cover:first-child strong{font-size:clamp(26px,7.6cqw,42px)}
+  .shelf .cover span,.reader .shelf .cover span{margin:-4px 12px 13px;font-size:14px}
+  .feature{display:block}
+  .feature h2,:lang(zh) .feature h2{font-size:24px}
+  .feature p{font-size:17px;margin:14px 0}
+  .feature .cover{width:100%;aspect-ratio:2.1;margin:0 0 22px}
+  .feature .cover.two:before{background-position:center 56%}
+  .feature small{font-size:14px}
+  .feature .links{font-size:14px}
+}
+@media (max-aspect-ratio:13/10),(max-width:850px),(max-height:550px){
+  .webgl:not(.reader) .world{display:block;height:56.28cqw;mask-image:linear-gradient(transparent,#000 10% 85%,transparent)}
+  .webgl .back{visibility:hidden}
+  .mini{z-index:1;pointer-events:none;container-type:inline-size}
+  .mini span{font-size:4cqw;margin-top:4cqw}
+  .mini .boot{display:grid;font-size:3.5cqw}
+  .mini .boot img{width:15cqw}
+  .mini .boot i{width:46cqw}
+  body.ready:not(.reader,.webgl) .spot:is(.console,.rover){display:block}
+  .spot.console{top:13.5cqw;height:27.6cqw}
+  .spot.rover{top:23cqw;height:12cqw}
+  .spot:after{display:none}
+}
+.reader #objectTip{display:none}
+@media (prefers-reduced-motion:reduce){.world{cursor:default}}
+

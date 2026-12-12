@@ -12,8 +12,8 @@
 <link rel="canonical" href="https://wowblk.github.io/">
 <link rel="icon" href="lab/rover.svg">
 <link rel="preload" as="image" href="lab/ps5.webp">
-<link rel="stylesheet" href="lab/desk.css?v=ps5">
-<script src="lab/desk.js?v=ps5" defer></script>
+<link rel="stylesheet" href="lab/desk.css?v=room1">
+<script src="lab/desk.js?v=room1" defer></script>
 </head>
 <body class="reader">
 <header>
@@ -31,7 +31,7 @@
 <div class="lit"></div>
 <div id="cases"><a href="#research">Research</a><a href="#notes">Notes</a><a href="#contact">Contact</a></div>
 <a href="#demo" class="spot rover" aria-label="Motion demo" data-tip="Motion demo"></a>
-<a href="#demo" class="spot console" aria-label="Motion demo" data-tip="Motion demo"></a>
+<a href="#research" class="spot console" aria-label="Research Library" data-tip="Research library"></a>
 <button class="spot lamp" data-tip="Lamp" aria-label="Desk lamp" aria-pressed="true"></button>
 <div class="deck" aria-hidden="true"></div>
 <button class="spot touchpad" data-tip="Motion demo" aria-label="Motion demo"></button>
@@ -62,16 +62,36 @@
 <div class="links"><a href="#research" data-cn="研究方向 →">My research →</a><a href="https://github.com/Wowblk" target="_blank" rel="noopener">GitHub ↗</a></div>
 </section>
 <section id="research" aria-labelledby="rt">
-<h2 id="rt" data-cn="研究">Research</h2>
-<h3 data-cn="异构机器人的互操作性">Interoperable systems for heterogeneous robots</h3>
-<p data-cn="如果一台轮式机器人和一台四足机器人使用不同的规划器，它们需要交换哪些信息，才能安全地通过同一扇门？">If a rover and a quadruped use different planners, what do they need to tell each other to share a narrow doorway safely?</p>
-<article><small data-cn="进行中">In progress</small>
-<h3 lang="en">Don't Shout, WHISPER: Sparse Asynchronous Flow Matching for Scalable Multi-Robot Motion Planning</h3>
+<div class="libhead"><h2 id="rt" data-cn="冼震声的研究库">Zhensheng’s Research Library</h2><span class="js" id="position">01 / 03</span></div>
+<div class="shelf">
+<a href="#whisper" class="cover selected"><strong>WHISPER</strong><span data-cn="进行中">In progress</span></a>
+<a href="#interests" class="cover two"><strong data-cn="研究方向">Research Interests</strong></a>
+<a href="#notes" class="cover three"><strong data-cn="学习笔记">Notes</strong></a>
+</div>
+<div class="libfoot js"><a id="open" href="#whisper" data-cn="查看项目 →">Explore project →</a><a href="#demo" data-cn="路径示意">Motion illustration</a><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+</section>
+<section id="whisper" aria-labelledby="wt" class="detail">
+<a class="return" href="#research" data-cn="‹ 研究库">‹ Research library</a>
+<div class="feature"><div class="cover" aria-hidden="true"></div><div>
+<small data-cn="进行中">In progress</small>
+<h2 id="wt" lang="en">Don't Shout, WHISPER: Sparse Asynchronous Flow Matching for Scalable Multi-Robot Motion Planning</h2>
 <p data-cn="我在探索当消息延迟到达或丢失时，机器人如何利用有限的轨迹信息协调运动。">I’m exploring how robots can coordinate their motion when updates to their neighbors’ plans arrive late or go missing.</p>
-</article>
-<div class="links"><a href="#demo" data-cn="查看路径示意 →">Motion demo →</a><a href="#contact" data-cn="联系我">Contact</a></div>
+
+<div class="links"><a href="#demo" class="js" data-cn="路径示意 →">Motion illustration →</a><a href="#contact" data-cn="联系我">Contact</a></div>
+</div></div>
+</section>
+<section id="interests" aria-labelledby="it" class="detail">
+<a class="return" href="#research" data-cn="‹ 研究库">‹ Research library</a>
+<div class="feature"><div class="cover two" aria-hidden="true"></div><div>
+<small data-cn="研究方向">Research interests</small>
+<h2 id="it" data-cn="异构机器人的互操作性">Interoperable systems for heterogeneous robots</h2>
+<p data-cn="如果一台轮式机器人和一台四足机器人使用不同的规划器，它们需要交换哪些信息，才能安全地通过同一扇门？">If a rover and a quadruped use different planners, what do they need to tell each other to share a narrow doorway safely?</p>
+
+<div class="links"><a href="#whisper">WHISPER →</a><a href="#contact" data-cn="联系我">Contact</a></div>
+</div></div>
 </section>
 <section id="notes" aria-labelledby="nt">
+<a class="return" href="#research" data-cn="‹ 研究库">‹ Research library</a>
 <h2 id="nt" data-cn="学习笔记">Notes</h2>
 <p data-cn="从早期博客中选取的机器学习与算法笔记。">A selection of my early notes on machine learning and algorithms, written in Chinese.</p>
 <ul lang="zh">
@@ -101,10 +121,13 @@
 </svg>
 <div class="links"><button id="yield" data-cn="橙色先行 ⇄">Orange first ⇄</button><button id="pause" data-cn="暂停">Pause</button><a href="#research" data-cn="研究 →">Research →</a></div>
 </section>
+
 </div>
 </div>
+<div class="boot" hidden aria-hidden="true"><img src="lab/rover.svg" alt=""><b>ZHENSHENG XIAN</b><i></i></div>
 </div>
 </div>
+<div id="objectTip" hidden></div>
 </div>
 </main>
 <footer class="js">
@@ -117,3 +140,4 @@
 </footer>
 </body>
 </html>
+

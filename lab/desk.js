@@ -1,6 +1,6 @@
 'use strict';
 const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q));
-const body=document.body, channels=all('section'), phone=matchMedia('(max-aspect-ratio:13/10),(max-width:850px),(max-height:550px)');
+const body=document.body, channels=['about','research','notes','contact','demo','whisper','interests'].map(id=>$('#'+id)), phone=matchMedia('(max-aspect-ratio:13/10),(max-width:850px),(max-height:550px)');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let reader=false, cn=false, paused=reduced.matches, orange=true, sound=false, audio, source, elapsed=0;
 const text=(en,zh)=>cn?zh:en;
@@ -8,6 +8,48 @@ const phrase=(sel,en,zh)=>$(sel).textContent=text(en,zh);
 const on=(el,state)=>el.setAttribute('aria-pressed',String(state));
 const current=()=>Math.max(0,channels.findIndex(s=>'#'+s.id===location.hash));
 const go=i=>{location.hash=channels[i].id};
+const covers=all('.shelf a');
+let chosen=0,bootTimer,world;
+const activeNav=()=>current()>3?1:current();
+function select(i,focus=false){
+  chosen=(i+covers.length)%covers.length;
+  covers.forEach((a,n)=>a.classList.toggle('selected',chosen===n));
+  $('#position').textContent='0'+(chosen+1)+' / 03';
+  $('#open').href=covers[chosen].href;
+  $('#open').textContent=text(['Explore project →','Research interests →','Read notes →'][chosen],['查看项目 →','研究方向 →','阅读笔记 →'][chosen]);
+  if(focus)covers[chosen].focus({preventScroll:true});
+}
+covers.forEach((a,i)=>{
+  a.addEventListener('pointermove',e=>{if(i!==chosen&&e.pointerType==='mouse')select(i)});
+  a.addEventListener('focus',()=>select(i));
+});
+function boot(){
+  if(!$('.boot').hidden)return;
+  select(0);
+  if(reader||reduced.matches){go(1);return}
+  if(sound) {
+    const tone=audio.createOscillator(),volume=audio.createGain();
+    tone.frequency.value=880;volume.gain.value=.03;
+    volume.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.28);
+    tone.connect(volume).connect(audio.destination);tone.start();tone.stop(audio.currentTime+.3);
+  }
+  if(phone.matches)$('.mini').append($('.boot'));
+  else $('.glass').append($('.boot'));
+  $('.boot').hidden=false;
+  bootTimer=setTimeout(()=>{stopBoot();go(1)},1100);
+}
+function stopBoot(){clearTimeout(bootTimer);$('.boot').hidden=true}
+function step(d){
+  if(current()===1) select(chosen+d,true);
+  else go((activeNav()+d+4)%4);
+}
+function back(){
+  if(!$('.boot').hidden)stopBoot();
+  else if(reader)view();
+  else if(current()>=4||current()===2)go(1);
+  else if(body.classList.contains('zoomed'))zoom();
+  else go(0);
+}
 const names=['About','Research','Notes','Contact'];
 const labels=['简介','研究','笔记','联系'];
 names.forEach((n,i)=>{
@@ -27,14 +69,18 @@ function controls(){
   phrase('#audio span',sound?'Sound on':'Sound off',sound?'声音开':'声音关');
   on($('#audio'),sound);
   $('#audioIcon').setAttribute('d',sound?'M14 7q3 3 0 6m2-9q6 6 0 12':'m14 8 5 5m0-5-5 5');
-  all('.deck button').forEach((b,i)=>{b.dataset.tip=text(names[i],labels[i]);b.classList.toggle('on',i===current())});
-  all('.rover,.console,.touchpad').forEach(b=>b.dataset.tip=text('Motion demo','路径演示'));
+  all('.deck button').forEach((b,i)=>{b.dataset.tip=text(names[i],labels[i]);b.classList.toggle('on',i===activeNav())});
+  select(chosen);
+  $('.console').dataset.tip=text('Research library','研究库');
+  all('.rover,.touchpad').forEach(b=>b.dataset.tip=text('Motion demo','路径演示'));
   $('.lamp').dataset.tip=text('Desk lamp','台灯');$('.power').dataset.tip=text('Reading view','阅读模式');
 }
 function show(jump=true){
   const n=current();
+  stopBoot();
+  if([5,6,2].includes(n))chosen=[5,6,2].indexOf(n);
   channels.forEach((s,i)=>s.hidden=!reader&&i!==n);
-  all('nav a').forEach((a,i)=>{if(i===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  all('nav a').forEach((a,i)=>{if(i===activeNav())a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('.glass').classList.toggle('home',n===0);
   if(reader){
     if(jump&&location.hash) channels[n].scrollIntoView();
@@ -60,6 +106,10 @@ function view(){
   window.scrollTo(0,0);show(current()!==0);
 }
 function zoom(){if(!reader&&!phone.matches){body.classList.toggle('zoomed');controls()}}
+$('.console').onclick=e=>{e.preventDefault();boot()};
+$('.glass').addEventListener('click',e=>{
+  if(!e.target.closest('a,button,svg.map')&&!window.getSelection()?.toString())zoom();
+});
 $('.touchpad').onclick=()=>go(4);
 const svgNS='http://www.w3.org/2000/svg';
 for(let k=0;k<46;k++){
@@ -76,20 +126,17 @@ $('.lamp').onclick=()=>on($('.lamp'),!body.classList.toggle('dim'));
 $('#yield').onclick=()=>{orange=!orange;elapsed=0;paused=false;controls()};
 $('#pause').onclick=()=>{paused=!paused;controls()};
 window.addEventListener('hashchange',()=>show());
-phone.addEventListener('change',()=>{body.classList.remove('zoomed');if(sound&&phone.matches)toggleSound();controls()});
+phone.addEventListener('change',()=>{stopBoot();body.classList.remove('zoomed');if(sound&&phone.matches)toggleSound();controls()});
 window.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.isContentEditable)return;
   const k=e.key.toLowerCase();
   if(k>='1'&&k<='4'&&k.length===1) go(+k-1);
   if(k==='d')go(4);
-  if(!reader && (k==='arrowleft'||k==='arrowright')){e.preventDefault();go((current()+(k==='arrowleft'?3:1))%4)}
+  if(!reader && (k==='arrowleft'||k==='arrowright')){e.preventDefault();step(k==='arrowleft'?-1:1)}
   if(k==='z')zoom();
   if(k==='m'&&!reader&&!phone.matches)toggleSound();
-  if(k==='escape'){
-    if(reader)view();
-    else if(body.classList.contains('zoomed'))zoom();
-    else go(0);
-  }
+  if(k==='enter'&&!reader&&current()===1&&!e.target.closest('button,a'))covers[chosen].click();
+  if(k==='escape')back();
 });
 // Only synthesize the quiet rain track after an explicit user action.
 function toggleSound(){
@@ -172,9 +219,11 @@ function input(){
   if(!gp)return;
   const down=i=>gp.buttons[i]?.pressed&&!held[i];
   if(!reader){
-    for(const [i,n] of [0,3,2,1].entries())if(down(i))go(n);
-    if(down(14)||down(4))go((current()+3)%4);
-    if(down(15)||down(5))go((current()+1)%4);
+    if(current()===1&&down(0))covers[chosen].click();
+    else if((current()>=4||current()===1||current()===2)&&down(1))back();
+    else for(const [i,n] of [0,3,2,1].entries())if(down(i))go(n);
+    if(down(14)||down(4))step(-1);
+    if(down(15)||down(5))step(1);
     if(down(17)||down(9))go(4);
   }
   if(down(12)||down(13))(reader?window:$('#pages')).scrollBy(0,down(12)?-140:140);
@@ -188,7 +237,7 @@ function frame(now){
   input();
   if(!reader){
     if(!reduced.matches){
-      if(!phone.matches)rain(now);
+      if(!phone.matches&&!body.classList.contains('webgl'))rain(now);
       if(phone.matches)draw($('.mini .art'),now);
     }
 
@@ -197,3 +246,16 @@ function frame(now){
 }
 all('canvas.art').forEach(a=>draw(a,0));move();
 body.classList.add('ready');body.classList.remove('reader');show();requestAnimationFrame(frame);
+
+
+async function initRoom(){
+  if(navigator.connection?.saveData||world||reader||location.protocol==='file:')return;
+  world=true;
+  try{
+    const {start}=await import('./world.min.js?v=room1');
+    world=await start({$,body,phone,reduced,go,boot,zoom,view,text,activeNav});
+  }catch(error){console.warn('Using the illustrated desk.',error)}
+}
+phone.addEventListener('change',initRoom);
+$('#view').addEventListener('click',initRoom);
+initRoom();
