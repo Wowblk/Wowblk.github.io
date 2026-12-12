@@ -23,7 +23,8 @@ nav{gap:clamp(24px,2.6vw,36px)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
 h1{font-size:clamp(40px,4.65vw,69px);letter-spacing:-.056em;line-height:1.1;margin:18px 0 21px}
 :lang(zh) h1{letter-spacing:.05em}
-.portrait{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:50% 12%;border:1px solid #e4e4de;border-radius:12px}
+.portrait-frame{position:relative;overflow:hidden;width:100%;aspect-ratio:5/6;border-radius:12px}
+.portrait{position:absolute;width:190%;height:auto;left:-14%;top:-41%}
 .robots{display:block;width:105%;height:auto;mix-blend-mode:multiply}
 p{color:var(--text)}
 .summary{font-size:clamp(17px,1.45vw,20px);line-height:1.61;max-width:49ch;text-wrap:pretty}
@@ -76,7 +77,8 @@ html[lang=zh-CN] .eyebrow,html[lang=zh-CN] .status{font-size:15px}
  .desk{font-size:13px;padding:6px 10px;gap:5px}
  .intro{grid-template-columns:clamp(62px,18vw,84px) 1fr;column-gap:16px;padding:36px 0 24px}
  .bio{display:contents}
- .portrait{grid-row:1/3;aspect-ratio:9/10;align-self:center;border-radius:9px}
+ .portrait-frame{grid-row:1/3;aspect-ratio:9/10;align-self:center;border-radius:9px}
+ .portrait{width:250%;left:-31%;top:-68%}
  .intro .eyebrow{align-self:end;letter-spacing:.05em;gap:8px}
  .intro .eyebrow:before{width:18px}
  .intro .summary,.intro .git,.robots{grid-column:1/-1}
@@ -111,7 +113,7 @@ html[lang=zh-CN] .eyebrow,html[lang=zh-CN] .status{font-size:15px}
  header,footer,details,.more,.skip,.intro .git{display:none}
  h1{font-size:35pt}
  .intro{display:grid;grid-template-columns:68pt auto;gap:18pt;padding:10pt 0 15pt}
- .portrait{width:68pt;grid-row:auto}
+ .portrait-frame{width:68pt;grid-row:auto}
  .bio{display:block;grid-area:auto}
  .robots{display:none}
  .summary,.interest{font-size:11pt}
