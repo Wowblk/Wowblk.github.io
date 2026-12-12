@@ -1,0 +1,112 @@
+:root{--navy:#13273f;--paper:#fbfaf6;--text:#344559;--line:#d7d9d8;--accent:#b64b1a;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:28px}
+body{width:min(1120px,88%);margin:0 auto;background:var(--paper);color:var(--navy);font:17px/1.63 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+h1,h2,h3,p,ul{margin:0}
+a,button,summary{color:inherit;font:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button{background:none;border:none;padding:0}
+a:hover,button:hover,summary:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+[hidden]{display:none!important}
+.skip{position:absolute;top:-100px;background:var(--paper);padding:10px}
+.skip:focus{top:0}
+header,nav,.signature,.desk,.git,.eyebrow,.status,li a,.more,footer,.experiment{display:flex;align-items:center}
+header{gap:clamp(16px,2.55vw,36px);padding-block:24px;border-bottom:1px solid var(--line);font-size:15px;font-weight:550}
+.signature{gap:12px;letter-spacing:.12em;font:600 21px/1.2 var(--serif);margin-right:auto}
+nav{gap:clamp(24px,2.6vw,36px)}
+#lang{border-left:1px solid var(--line);padding-left:clamp(15px,2.6vw,36px)}
+.desk{border:1px solid #acb6be;border-radius:8px;gap:8px;padding:7px 14px;font-size:14px}
+.desk:hover{border-color:var(--navy);background:var(--navy);color:white}
+.intro{display:grid;grid-template-columns:51% 49%;gap:0;align-items:center;padding:clamp(55px,6.2vw,90px) 0}
+.eyebrow,.status{gap:12px;text-transform:uppercase;font:600 13px/1.5 var(--mono);letter-spacing:.107em;color:var(--accent)}
+.eyebrow:before{content:"";width:32px;height:2px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(46px,5.33vw,77px);letter-spacing:-.056em;line-height:1.1;margin:18px 0 21px}
+:lang(zh) h1{letter-spacing:.05em}
+.intro img{display:block;width:104%;height:auto;mix-blend-mode:multiply}
+p{color:var(--text)}
+.summary{font-size:clamp(17px,1.45vw,20px);line-height:1.61;max-width:49ch;padding-right:18px;text-wrap:pretty}
+.git{font-size:16px;gap:10px;font-weight:600;width:fit-content;margin-top:26px}
+.git span,li span{font-size:1.03em;color:var(--accent)}
+section{border-top:1px solid var(--line);display:grid;grid-template-columns:25% 1fr;padding:46px 0 52px}
+section>div{max-width:780px}
+h2{font-size:clamp(31px,3.1vw,41px);letter-spacing:-.041em;line-height:1.05}
+h3{font-size:clamp(23px,2.06vw,30px);line-height:1.23;letter-spacing:-.018em;margin:10px 0 14px}
+.interest{font-size:clamp(18px,1.37vw,20px);line-height:1.58;text-wrap:pretty;color:var(--navy)}
+article{margin-top:32px}
+.status{font-size:12px;gap:9px;letter-spacing:.09em}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:#d86a30}
+details{margin-top:16px}
+summary{list-style:none;width:fit-content;color:#244c70;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";display:grid;place-content:center;border:1px solid;border-radius:50%;font:18px/1 var(--mono);width:19px;height:19px}
+details[open] summary:before{content:"−"}
+details p{margin:15px 0;font-size:15px}
+details svg{display:block;width:100%;max-height:222px;border:1px solid var(--line);background-color:#f7f6f1;border-radius:5px}
+.experiment{gap:14px;margin-top:14px;font-size:14px}
+.experiment input{min-width:40px;flex:1;accent-color:var(--accent)}
+.experiment button{padding:6px 12px;border:1px solid #afb8bf;border-radius:6px;font-weight:550;white-space:nowrap}
+#play{min-width:76px}
+.lead{margin-bottom:14px}
+ul{list-style:none;padding:0}
+li a{border-bottom:1px solid #dfe0dd;padding:13px 0;gap:28px;font-size:16px}
+li span{margin-left:auto}
+time{font:14px/1.35 var(--mono);color:#5c6875}
+.more,footer{font-size:15px;font-weight:550;gap:28px;margin-top:23px}
+footer{justify-content:space-between;border-top:1px solid var(--line);padding:23px 0 36px;color:#526276;font-size:14px;margin-top:0}
+:lang(zh) .signature{font-family:var(--serif)}
+html[lang=zh-CN] .signature span{font-size:19px;letter-spacing:-.035em}
+html[lang=zh-CN] .eyebrow,html[lang=zh-CN] .status{font-size:15px}
+@media(max-width:910px){
+ body{width:90%;font-size:16px}
+ .intro{padding-block:52px}
+ .intro img{width:102%}
+ .summary{font-size:16px}
+ section{grid-template-columns:23% 1fr}
+}
+@media(max-width:740px){
+ body{width:min(89%,540px)}
+ header{flex-wrap:wrap;padding:16px 0 12px;gap:12px 16px;font-size:14px}
+ .signature{gap:7px;font-size:18px}
+ .signature svg{width:31px;height:27px}
+ nav{width:100%;order:5;gap:26px;padding-top:6px}
+ #lang{padding:0;border:0}
+ .desk{font-size:13px;padding:6px 10px;gap:5px}
+ .intro{display:flex;flex-direction:column;padding:41px 0 24px;align-items:flex-start}
+ h1{font-size:clamp(39px,11.2vw,58px);margin:14px 0 16px}
+ .intro img{width:min(100%,410px);align-self:center;margin-top:4px}
+ .summary{padding:0}
+ .eyebrow{font-size:12px}
+ .git{margin-top:16px;font-size:15px}
+ section{display:block;padding:31px 0 35px}
+ h2{margin-bottom:20px;font-size:32px}
+ h3{font-size:23px}
+ .interest{font-size:17px}
+ article{margin-top:25px}
+ li a{gap:14px;font-size:15px}
+ time{font-size:12px}
+ .experiment{gap:8px;flex-wrap:wrap}
+ .experiment button{padding:6px 8px}
+ .experiment input{flex-basis:100%;margin:8px 0}
+ .more,footer{font-size:14px;gap:18px}
+ footer{font-size:12px}
+ html[lang=zh-CN] .signature span{font-size:17px}
+}
+@media(max-width:375px){
+ .signature svg{width:26px}
+ html[lang=zh-CN] .signature svg{display:none}
+ li a{gap:8px;font-size:14px}
+}
+@media print{
+ body{width:100%;color:#000;background:white;font-size:10pt}
+ header,footer,details,.more,.skip,.intro .git{display:none}
+ h1{font-size:35pt}
+ .intro{display:grid;grid-template-columns:61% 39%;padding:10pt 0 15pt}
+ .intro img{width:100%}
+ .summary,.interest{font-size:11pt}
+ section{padding:15pt 0;display:grid;grid-template-columns:21% 1fr;break-inside:avoid}
+ .lead,article,h3,#contact .git{margin:6pt 0}
+ h2{font-size:17pt} h3{font-size:14pt}
+ time,li a,.git,.status,.eyebrow{font-size:9pt}
+ li a{padding:3pt 0}
+}

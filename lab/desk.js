@@ -61,6 +61,7 @@ names.forEach((n,i)=>{
 all('[data-cn]').forEach(el=>el.dataset.en=el.textContent);
 function controls(){
   phrase('#lang','中文','EN');
+  $('.academic').href='academic.html'+(cn?'?lang=zh':'')+(current()===0?'':location.hash);
   phrase('#view span',reader?'Desk view':'Reading view',reader?'桌面模式':'阅读模式');
   const zoomed=body.classList.contains('zoomed');
   on($('#zoom'),zoomed);phrase('#zoom span',zoomed?'Zoom out':'Zoom',zoomed?'缩小':'放大');
@@ -76,6 +77,7 @@ function controls(){
   $('.lamp').dataset.tip=text('Desk lamp','台灯');$('.power').dataset.tip=text('Reading view','阅读模式');
 }
 function show(jump=true){
+  if(body.classList.contains('touring'))$('#endTour').click();
   const n=current();
   stopBoot();
   if([5,6,2].includes(n))chosen=[5,6,2].indexOf(n);
@@ -94,6 +96,9 @@ function show(jump=true){
 }
 function language(){
   cn=!cn;
+  const link=new URL(location.href);
+  if(cn)link.searchParams.set('lang','zh');else link.searchParams.delete('lang');
+  history.replaceState(null,'',link);
   document.documentElement.lang=cn?'zh-CN':'en';
   all('[data-cn]').forEach(el=>el.textContent=cn?el.dataset.cn:el.dataset.en);
   $('#lang').lang=cn?'en':'zh';
@@ -128,6 +133,7 @@ $('#pause').onclick=()=>{paused=!paused;controls()};
 window.addEventListener('hashchange',()=>show());
 phone.addEventListener('change',()=>{stopBoot();body.classList.remove('zoomed');if(sound&&phone.matches)toggleSound();controls()});
 window.addEventListener('keydown',e=>{
+  if(body.classList.contains('touring'))return;
   if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.isContentEditable)return;
   const k=e.key.toLowerCase();
   if(k>='1'&&k<='4'&&k.length===1) go(+k-1);
@@ -218,6 +224,10 @@ function input(){
   const gp=navigator.getGamepads?.()[pad];
   if(!gp)return;
   const down=i=>gp.buttons[i]?.pressed&&!held[i];
+  if(body.classList.contains('touring')){
+    if(down(14))$('#previous').click();if(down(15))$('#next').click();if(down(1))$('#endTour').click();
+    held=gp.buttons.map(b=>b.pressed);return;
+  }
   if(!reader){
     if(current()===1&&down(0))covers[chosen].click();
     else if((current()>=4||current()===1||current()===2)&&down(1))back();
@@ -245,14 +255,16 @@ function frame(now){
   if(!paused&&(reader||current()===4)){elapsed+=delta;move()}
 }
 all('canvas.art').forEach(a=>draw(a,0));move();
-body.classList.add('ready');body.classList.remove('reader');show();requestAnimationFrame(frame);
+body.classList.add('ready');body.classList.remove('reader');
+if(new URL(location.href).searchParams.get('lang')==='zh')language();
+show();requestAnimationFrame(frame);
 
 
 async function initRoom(){
   if(navigator.connection?.saveData||world||reader||location.protocol==='file:')return;
   world=true;
   try{
-    const {start}=await import('./world.min.js?v=room1');
+    const {start}=await import('./world.min.js?v=study1');
     world=await start({$,body,phone,reduced,go,boot,zoom,view,text,activeNav});
   }catch(error){console.warn('Using the illustrated desk.',error)}
 }
