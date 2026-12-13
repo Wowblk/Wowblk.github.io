@@ -14,6 +14,7 @@ header,nav,.signature,.desk,.git,.eyebrow,.status,li a,.more,footer,.experiment{
 header{gap:clamp(16px,2.55vw,36px);padding-block:24px;border-bottom:1px solid var(--line);font-size:15px;font-weight:550}
 .signature{gap:12px;letter-spacing:.12em;font:600 21px/1.2 var(--serif);margin-right:auto}
 nav{gap:clamp(24px,2.6vw,36px)}
+.short-label{display:none}
 #lang{border-left:1px solid var(--line);padding-left:clamp(15px,2.6vw,36px)}
 .desk{border:1px solid #acb6be;border-radius:8px;gap:8px;padding:7px 14px;font-size:14px}
 .desk:hover{border-color:var(--navy);background:var(--navy);color:white}
@@ -39,6 +40,8 @@ article{margin-top:32px}
 #publications>div{min-width:0}
 #publications article{margin:0;break-inside:avoid}
 #publications article+article{border-top:1px solid #dfe0dd;margin-top:29px;padding-top:28px}
+.pub-meta{display:flex;align-items:center;gap:12px}
+.accepted{font-size:13px;font-weight:600;line-height:1.25;padding-left:12px;border-left:1px solid #b9bfbe;color:#356452}
 .venue{font:600 13px/1.4 var(--mono);letter-spacing:.065em;color:var(--accent)}
 #publications h3{font-size:clamp(22px,1.93vw,28px);margin:8px 0 10px;text-wrap:pretty}
 .authors{font-size:16px;line-height:1.55;text-wrap:pretty}
@@ -49,6 +52,13 @@ article{margin-top:32px}
 .sources summary{font-size:inherit;gap:7px}
 .sources summary:before{width:15px;height:15px;font-size:14px}
 .sources pre{clear:both;background:#f1f0e9;border-radius:6px;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;font:13px/1.6 var(--mono);margin:14px 0 0;user-select:all}
+#education article{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 16px;break-inside:avoid}
+#education article+article{border-top:1px solid #dfe0dd;margin-top:22px;padding-top:22px}
+#education h3{margin:0 auto 0 0;font-size:clamp(22px,1.85vw,26px);text-wrap:pretty}
+.period{font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums;text-wrap:pretty}
+.degree,.school{width:100%;font-size:16px;line-height:1.45;text-wrap:pretty}
+.degree{margin-top:4px}
+.school{font-size:15px;color:#5c6875}
 .status{font-size:12px;gap:9px;letter-spacing:.09em}
 .status:before{content:"";width:8px;height:8px;border-radius:50%;background:#d86a30}
 details{margin-top:16px}
@@ -72,9 +82,14 @@ footer{justify-content:space-between;border-top:1px solid var(--line);padding:23
 :lang(zh) .signature{font-family:var(--serif)}
 html[lang=zh-CN] .signature span{font-size:19px;letter-spacing:-.035em}
 html[lang=zh-CN] .eyebrow,html[lang=zh-CN] .status{font-size:15px}
-@media(max-width:910px){
+@media screen and (max-width:1080px){
+ html[lang=en] #education h3{width:100%}
+}
+@media(max-width:980px){
  header,nav{gap:16px}
  #lang{padding-left:14px}
+}
+@media(max-width:910px){
  #publications h2{font-size:clamp(26px,3.5vw,31px)}
  body{width:90%;font-size:16px}
  .intro{padding-block:52px;grid-template-columns:22% 1fr;column-gap:5%;row-gap:0}
@@ -83,14 +98,16 @@ html[lang=zh-CN] .eyebrow,html[lang=zh-CN] .status{font-size:15px}
  .summary{font-size:16px}
  section{grid-template-columns:23% 1fr}
 }
-@media(max-width:740px){
- body{width:min(89%,540px)}
+@media(max-width:840px){
  header{flex-wrap:wrap;padding:16px 0 12px;gap:12px 16px;font-size:14px}
  .signature{gap:7px;font-size:18px}
  .signature svg{width:31px;height:27px}
- nav{width:100%;order:5;gap:clamp(12px,4.2vw,26px);padding-top:6px;flex-wrap:wrap}
+ nav{width:100%;order:5;gap:clamp(6px,2vw,16px);justify-content:space-between;padding-top:6px;flex-wrap:wrap;font-size:clamp(12px,3.55vw,14px)}
  #lang{padding:0;border:0}
  .desk{font-size:13px;padding:6px 10px;gap:5px}
+}
+@media(max-width:740px){
+ body{width:min(89%,540px)}
  .intro{grid-template-columns:clamp(62px,18vw,84px) 1fr;column-gap:16px;padding:36px 0 24px}
  .bio{display:contents}
  .portrait-frame{grid-row:1/3;aspect-ratio:9/10;align-self:center;border-radius:9px}
@@ -112,6 +129,9 @@ html[lang=zh-CN] .eyebrow,html[lang=zh-CN] .status{font-size:15px}
  .sources>a{margin-right:16px}
  .sources pre{font-size:12px;padding:12px}
  #publications article+article{margin-top:22px;padding-top:22px}
+ #education h3{width:100%}
+ .period,.school{font-size:14px}
+ .degree{font-size:15px}
  h3{font-size:23px}
  .interest{font-size:17px}
  article{margin-top:25px}
@@ -124,8 +144,12 @@ html[lang=zh-CN] .eyebrow,html[lang=zh-CN] .status{font-size:15px}
  footer{font-size:12px}
  html[lang=zh-CN] .signature span{font-size:17px}
 }
+@media(max-width:420px){
+ .full-label{display:none}
+ .short-label{display:inline}
+}
 @media(max-width:375px){
- nav{font-size:13px;gap:10px;justify-content:space-between}
+ nav{gap:5px}
  .signature svg{width:26px}
  html[lang=zh-CN] .signature svg{display:none}
  li a{gap:8px;font-size:14px}
@@ -144,6 +168,9 @@ html[lang=zh-CN] .eyebrow,html[lang=zh-CN] .status{font-size:15px}
  #publications h2{font-size:17pt}
  #publications h3{font-size:13pt;margin:4pt 0}
  #publications article+article{margin-top:9pt;padding-top:9pt}
+ #education article+article{margin-top:8pt;padding-top:8pt}
+ #education h3{font-size:13pt}
+ .period,.degree,.school,.accepted{font-size:9pt}
  .sources{display:none}
  .authors,.venue{font-size:9pt}
  .lead,article,h3,#contact .git{margin:6pt 0}

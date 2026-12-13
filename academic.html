@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://wowblk.github.io/lab/team.webp">
 <link rel="canonical" href="https://wowblk.github.io/academic.html">
 <link rel="icon" href="lab/rover.svg">
-<link rel="stylesheet" href="lab/academic.css?v=pubs1">
+<link rel="stylesheet" href="lab/academic.css?v=edu1">
 <script src="lab/academic.js?v=portrait1" defer></script>
 <link rel="stylesheet" href="lab/paper.css?v=studio8">
 <script src="lab/paper.js?v=studio8" defer></script>
@@ -21,8 +21,9 @@
 <header>
 <a href="#about" class="signature" aria-label="Zhensheng Xian · 冼震声"><svg width="39" height="32" viewBox="0 0 50 40" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 9h7c13 0 15 22 28 22h6M4 31h7c13 0 15-22 28-22h6"/><circle cx="5" cy="9" r="3.3" fill="var(--paper)"/><circle cx="44" cy="31" r="3.3" fill="var(--paper)"/><path d="m39 3 6 6-6 6" stroke="var(--accent)" stroke-linejoin="round"/></svg><span lang="zh">冼震声</span></a>
 <nav aria-label="Main">
-<a href="#publications" data-cn="论文">Publications</a>
+<a href="#publications"><span class="full-label" data-cn="论文">Publications</span><span class="short-label" data-cn="论文">Papers</span></a>
 <a href="#research" data-cn="研究">Research</a>
+<a href="#education" data-cn="教育">Education</a>
 <a href="#notes" data-cn="笔记">Notes</a>
 <a href="#contact" data-cn="联系">Contact</a>
 </nav>
@@ -43,9 +44,25 @@
 <img class="robots" src="lab/team.webp" width="1536" height="1024" alt="A camera rover and a quadruped approaching the intersection of two paths.">
 </div>
 <section id="publications" aria-labelledby="publications-heading">
-<h2 id="publications-heading" data-cn="发表论文">Publications</h2>
-<div lang="en">
-<article id="eidolon">
+<h2 id="publications-heading" data-cn="学术论文">Publications</h2>
+<div>
+<article id="camfuzz">
+<div class="pub-meta"><div class="venue" lang="en">EuroSys 2027</div><span class="accepted" data-cn="已接收">Accepted</span></div>
+<h3 lang="en">CaMFuzz: Testing Distributed Training Frameworks via Abundant Configuration–Model Interactions</h3>
+<p class="authors" lang="en">Zhen Yan, Yuanliang Chen, Fuchen Ma, Ming Yan, Zehong Yu, <strong>Zhensheng Xian</strong>, Yu Jiang</p>
+<div class="sources" lang="en">
+<details><summary>BibTeX</summary>
+<pre>@inproceedings{yan2027camfuzz,
+  title = {{CaMFuzz}: Testing Distributed Training Frameworks via Abundant Configuration--Model Interactions},
+  author = {Yan, Zhen and Chen, Yuanliang and Ma, Fuchen and Yan, Ming and Yu, Zehong and Xian, Zhensheng and Jiang, Yu},
+  booktitle = {European Conference on Computer Systems (EuroSys '27)},
+  year = {2027},
+  note = {Accepted for publication}
+}</pre>
+</details>
+</div>
+</article>
+<article id="eidolon" lang="en">
 <div class="venue">FSE 2026</div>
 <h3><a href="https://doi.org/10.1145/3808109">Eidolon: Perform Noise-Aware Fuzzing on FHE Libraries via Equivalence Expression Transformation</a></h3>
 <p class="authors"><strong>Zhensheng Xian</strong>, Zhen Yan, Yuanliang Chen, Xuelian Cao, Fuchen Ma, Dalong Shi, Yu Jiang</p>
@@ -65,7 +82,7 @@
 </details>
 </div>
 </article>
-<article id="drvfuzz">
+<article id="drvfuzz" lang="en">
 <div class="venue">USENIX Security 2026</div>
 <h3><a href="https://www.usenix.org/conference/usenixsecurity26/presentation/yu-zehong">DRVFuzz: Data-Sensitive RISC-V CPU Fuzzing</a></h3>
 <p class="authors">Zehong Yu, Yuanliang Chen, Zhen Yan, Xudong Zhang, <strong>Zhensheng Xian</strong>, Yu Jiang</p>
@@ -85,7 +102,7 @@
 </details>
 </div>
 </article>
-<article id="pracmhbench">
+<article id="pracmhbench" lang="en">
 <div class="venue">DAC 2025</div>
 <h3><a href="https://doi.org/10.1109/DAC63849.2025.11132995">PracMHBench: Re-evaluating Model-Heterogeneous Federated Learning Based on Practical Edge Device Constraints</a></h3>
 <p class="authors">Yuanchun Guo, Bingyan Liu, Yulong Sha, <strong>Zhensheng Xian</strong></p>
@@ -130,6 +147,29 @@
 <input type="range" id="timing" min="0" max="1000" value="0" aria-label="Time">
 </div>
 </details>
+</div>
+</section>
+<section id="education" aria-labelledby="education-heading">
+<h2 id="education-heading" data-cn="教育背景">Education</h2>
+<div>
+<article>
+<h3 data-cn="北京大学">Peking University</h3>
+<p class="period" data-cn="拟于 2027 年 9 月入学">Starting Sep 2027</p>
+<p class="degree" data-cn="计算机科学博士研究生">Incoming Ph.D. student in Computer Science</p>
+<p class="school" data-cn="信息工程学院">School of Electronic and Computer Engineering</p>
+</article>
+<article>
+<h3 data-cn="清华大学">Tsinghua University</h3>
+<p class="period" data-cn="2024 年 9 月入学 · 预计 2027 年 7 月毕业">Sep 2024 – Jul 2027 (expected)</p>
+<p class="degree" data-cn="软件工程硕士研究生">M.S. in Software Engineering</p>
+<p class="school" data-cn="软件学院">School of Software</p>
+</article>
+<article>
+<h3 data-cn="北京邮电大学">Beijing University of Posts and Telecommunications</h3>
+<p class="period" data-cn="2020 年 9 月至 2024 年 7 月">Sep 2020 – Jul 2024</p>
+<p class="degree" data-cn="数据科学与大数据技术专业 · 工学学士">B.E. in Data Science and Big Data Technology</p>
+<p class="school" data-cn="计算机学院">School of Computer Science</p>
+</article>
 </div>
 </section>
 <section id="notes">
