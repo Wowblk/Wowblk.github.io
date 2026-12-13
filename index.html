@@ -12,8 +12,12 @@
 <link rel="canonical" href="https://wowblk.github.io/">
 <link rel="icon" href="lab/rover.svg">
 <link rel="preload" as="image" href="lab/ps5.webp">
-<link rel="stylesheet" href="lab/desk.css?v=study1">
-<script src="lab/desk.js?v=study1" defer></script>
+<link rel="stylesheet" href="lab/desk.css?v=studio8">
+<link rel="stylesheet" href="lab/workshop.css?v=studio8">
+<link rel="stylesheet" href="lab/paper.css?v=studio8">
+<script src="lab/planner.js?v=studio8" defer></script>
+<script src="lab/lab.js?v=studio8" defer></script>
+<script src="lab/desk.js?v=studio8" defer></script>
 </head>
 <body class="reader">
 <header>
@@ -31,11 +35,11 @@
 <canvas id="rain" width="1672" height="941" aria-hidden="true"></canvas>
 <div class="lit"></div>
 <div id="cases"><a href="#research">Research</a><a href="#notes">Notes</a><a href="#contact">Contact</a></div>
-<a href="#demo" class="spot rover" aria-label="Motion demo" data-tip="Motion demo"></a>
+<a href="#demo" class="spot rover" aria-label="Robot lab" data-tip="Robot lab"></a>
 <a href="#research" class="spot console" aria-label="Research Library" data-tip="Research library"></a>
 <button class="spot lamp" data-tip="Lamp" aria-label="Desk lamp" aria-pressed="true"></button>
 <div class="deck" aria-hidden="true"></div>
-<button class="spot touchpad" data-tip="Motion demo" aria-label="Motion demo"></button>
+<button class="spot touchpad" data-tip="Don’t Shout!" aria-label="Don’t Shout!"></button>
 <button class="spot power" data-tip="Reading view" aria-label="Reading view"></button>
 <div class="mini" aria-hidden="true"><canvas class="art" width="172" height="48"></canvas><span>MULTI-ROBOT AUTONOMY</span></div>
 <div class="glass">
@@ -60,7 +64,7 @@
 <div class="field" data-cn="多机器人自主系统">Multi-Robot Autonomy</div>
 <h1 id="who" data-cn="冼震声">Zhensheng Xian</h1>
 <p data-cn="我研究异构机器人的互操作性，让形态、能力和控制方式各异的机器人能够一起规划、协同行动。">I study how robots with different bodies, capabilities and controllers can plan and move together.</p>
-<div class="links"><a href="#research" data-cn="研究方向 →">My research →</a><a href="https://github.com/Wowblk" target="_blank" rel="noopener">GitHub ↗</a></div>
+<div class="links"><a href="#research" data-cn="研究方向 →">My research →</a><a href="https://github.com/Wowblk" target="_blank" rel="noopener">GitHub ↗</a><a href="#demo" class="js launch" data-cn="实验场 ↗">Robot lab ↗</a></div>
 </section>
 <section id="research" aria-labelledby="rt">
 <div class="libhead"><h2 id="rt" data-cn="冼震声的研究库">Zhensheng’s Research Library</h2><span class="js" id="position">01 / 03</span></div>
@@ -69,7 +73,7 @@
 <a href="#interests" class="cover two"><strong data-cn="研究方向">Research Interests</strong></a>
 <a href="#notes" class="cover three"><strong data-cn="学习笔记">Notes</strong></a>
 </div>
-<div class="libfoot js"><a id="open" href="#whisper" data-cn="查看项目 →">Explore project →</a><a href="#demo" data-cn="路径示意">Motion illustration</a><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+<div class="libfoot js"><a id="open" href="#whisper" data-cn="查看项目 →">Explore project →</a><a href="#demo" data-cn="实验场">Robot lab</a><a href="#game">Don’t Shout!</a><span><kbd>←</kbd> <kbd>→</kbd></span></div>
 </section>
 <section id="whisper" aria-labelledby="wt" class="detail">
 <a class="return" href="#research" data-cn="‹ 研究库">‹ Research library</a>
@@ -78,7 +82,7 @@
 <h2 id="wt" lang="en">Don't Shout, WHISPER: Sparse Asynchronous Flow Matching for Scalable Multi-Robot Motion Planning</h2>
 <p data-cn="我在探索当消息延迟到达或丢失时，机器人如何利用有限的轨迹信息协调运动。">I’m exploring how robots can coordinate their motion when updates to their neighbors’ plans arrive late or go missing.</p>
 
-<div class="links"><a href="#demo" class="js" data-cn="路径示意 →">Motion illustration →</a><a href="#contact" data-cn="联系我">Contact</a></div>
+<div class="links"><a href="#demo" class="js" data-cn="实验场 →">Robot lab →</a><a href="#contact" data-cn="联系我">Contact</a></div>
 </div></div>
 </section>
 <section id="interests" aria-labelledby="it" class="detail">
@@ -112,15 +116,10 @@
 <div class="links"><a href="#about" data-cn="← 返回简介">← About me</a></div>
 </section>
 <section id="demo" class="js" aria-labelledby="dt">
-<h2 id="dt" data-cn="交叉路径">Crossing paths</h2>
-<p data-cn="两条路线在路口相交。切换让行顺序，观察两台机器人如何通过。此示意图不代表实验结果。">Two routes, one crossing. Change which robot yields to see how timing matters. Illustration only.</p>
-<svg viewBox="0 0 320 92" class="map" role="img" aria-label="Two robots crossing an intersection at different times">
-<path d="M0 46h320M160 0v92" stroke="#253955" stroke-width="29"/>
-<path d="M0 46h320M160 0v92" stroke="#98b7d4" stroke-dasharray="3 5"/>
-<g id="botA" fill="#ffb468"><rect x="-10" y="-8" width="20" height="16" rx="3"/><path d="M3 -5v10" stroke="#142035" stroke-width="4"/></g>
-<g id="botB" fill="#7ef8fc"><circle r="9"/><path d="M-4 2h8" stroke="#142035" stroke-width="4"/></g>
-</svg>
-<div class="links"><button id="yield" data-cn="橙色先行 ⇄">Orange first ⇄</button><button id="pause" data-cn="暂停">Pause</button><a href="#research" data-cn="研究 →">Research →</a></div>
+<h2 id="dt" data-cn="多机器人实验场">Robot playground</h2>
+<p data-cn="打开笔记本，看机器人绕过障碍、交换路线。也可以接管橙色小车，试试不用通信就把全队带回家。">Open the notebook to see robots negotiate a route. Or take the wheel and bring everyone home in radio silence.</p>
+<div class="dashboard"><canvas id="monitorWave" width="480" height="90"></canvas><b id="lastRun" aria-live="off"></b></div>
+<div class="links"><button id="resumeLab" data-cn="进入实验场 →">Open lab →</button><button id="startGame">Don't Shout! ↗</button><a href="#about" data-cn="主页">Home</a></div>
 </section>
 
 </div>
@@ -132,7 +131,7 @@
 </div>
 </main>
 <footer class="js">
-<div class="hint"><kbd>1–4</kbd> <span data-cn="切换页面">Switch pages</span><kbd>D</kbd> <a href="#demo" data-cn="路径演示">Motion demo</a></div>
+<div class="hint"><kbd>1–4</kbd> <span data-cn="切换页面">Switch pages</span><kbd>D</kbd> <a href="#demo" data-cn="实验场">Robot lab</a></div>
 <div id="inspection" hidden>
 <button id="previous" aria-label="Previous object">‹</button>
 <div class="objectInfo"><b id="objectName" aria-live="polite"></b><span data-cn="拖动旋转 · 滚轮缩放">Drag to orbit · Scroll to zoom</span><span class="touchTip" data-cn="拖动旋转视角">Drag to orbit</span></div>
@@ -142,12 +141,63 @@
 <button class="magnify" id="closer" aria-label="Zoom in">+</button></div>
 </div>
 <div class="tools">
+<label class="climate"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="weatherName"></span><select id="weather" aria-label="Window scene"><option value="auto" data-cn="跟随本地时间">Local time</option><option value="dawn" data-cn="清晨">Morning</option><option value="day" data-cn="午后">Afternoon</option><option value="dusk" data-cn="黄昏">Sunset</option><option value="night" data-cn="雨夜">Rainy night</option><option value="snow" data-cn="冬雪">Snowfall</option></select></label>
 <button id="tour" aria-controls="inspection" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7 12 2 21 7V17L12 22 3 17ZM3 7 12 12 21 7M12 12V22"/></svg><span data-cn="近看物件">Explore desk</span></button>
 <button id="audio" aria-pressed="false"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8v4h4l5 4V4L6 8Z"/><path id="audioIcon" d="m14 8 5 5m0-5-5 5"/></svg><span data-cn="声音关">Sound off</span></button>
 <button id="zoom" aria-pressed="false"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4"/></svg><span data-cn="放大">Zoom</span></button>
 <button id="view"><svg viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="1.7"><path d="M2 4h16M2 10h13M2 16h16"/></svg><span data-cn="阅读模式">Reading view</span></button>
 </div>
 </footer>
+<div id="workshop" hidden>
+  <div class="bay">
+    <div class="labbar">
+      <button id="dock" data-cn="‹ 返回书桌">‹ Back to desk</button>
+      <button id="angle" aria-pressed="false" data-cn="俯视">Top view</button>
+    </div>
+    <div id="tableView"><canvas id="map2D" width="1300" height="900" aria-label="Robot paths"></canvas>
+      <div id="medal" hidden><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v5c0 10-12 10-12 0ZM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 4v5m-5 0h10"/><path d="m10 8 1.5 1.5 3-3"/></svg><div><small data-cn="成就解锁">Achievement unlocked</small><b></b></div></div></div>
+    <div class="readouts">
+      <div><span data-cn="到达">Docked</span><b id="docked">0 / 6</b></div>
+      <div><span data-cn="用时">Time</span><b id="clock">0.0 s</b></div>
+      <div><span data-cn="已收 / 已发">RX / TX</span><b id="packets">0 / 0</b></div>
+      <canvas id="wave" width="380" height="82" aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <div class="labPanel">
+    <div class="modes"><button id="simulate" data-cn="实验场">Simulation</button><button id="playGame" data-cn="小游戏">Play a game</button></div>
+    <div id="params">
+      <h2 data-cn="多机器人实验场">Robot playground</h2>
+      <p data-cn="让每台机器人到达同色停靠点。试着关闭通信，看看它们在路口会多等多久。">Each robot heads for its matching dock. Turn the range down to zero and watch how long they wait at crossings.</p>
+      <label><span data-cn="机器人">Robots</span><output for="bots"></output><input id="bots" type="range" min="2" max="8" value="6"></label>
+      <label><span data-cn="通信半径">Radio range</span><output for="radius"></output><input id="radius" type="range" min="0" max="10" step="0.5" value="4"></label>
+      <label><span data-cn="消息延迟">Message delay</span><output for="delay"></output><input id="delay" type="range" min="0" max="1000" step="100" value="200"></label>
+      <label><span data-cn="障碍物">Obstacles</span><output for="walls"></output><input id="walls" type="range" min="0" max="18" value="10"></label>
+      <div class="mapActions"><select id="preset" aria-label="Scenario">
+        <option value="traffic" data-cn="混合车队">Mixed fleet</option>
+        <option value="cross" data-cn="十字路口">Crossroads</option>
+        <option value="gate" data-cn="窄门会车">Narrow gate</option>
+        <option value="custom" data-cn="自由设置">Custom</option>
+      </select><button id="shuffle" data-cn="↻ 随机地图">↻ Shuffle map</button></div>
+    </div>
+    <div id="mission" hidden>
+      <h2>Don't Shout!</h2>
+      <p data-cn="驾驶橙色小车，收集两块金色电池，再驶入右侧橙色停靠点。等所有队友到达就过关。">Drive the orange rover. Collect both gold batteries and reach the orange dock on the right. Get the whole team home.</p>
+      <div class="inventory"><span data-cn="电池">Batteries</span> <b id="cells"></b></div>
+      <div class="joystick">
+        <div class="dpad"><button data-dir="-13" aria-label="Up">↑</button><button data-dir="-1" aria-label="Left">←</button><button data-dir="13" aria-label="Down">↓</button><button data-dir="1" aria-label="Right">→</button></div>
+        <button id="ping"><span data-cn="请求让行">Ask to yield</span><b id="charges">3 / 3</b></button>
+      </div>
+      <p class="fine" data-cn="方向键或 WASD 驾驶，空格请求让行。手柄用左摇杆和 × 键。零通信过关可获得「无声协作」。">Arrows or WASD to drive. Space asks teammates to wait. On a controller use the left stick and ×. Finish without sending a message to earn Silent Cooperation.</p>
+    </div>
+    <div class="labStatus" role="status" id="labStatus"></div>
+    <div class="labActions"><button id="run"></button><button id="restart" data-cn="重置">Reset</button></div>
+    <details id="method"><summary data-cn="机器人如何协作？">How do they coordinate?</summary>
+      <p data-cn="每格代表一米。机器人按网格最短路规划，优先避开队友发来的未来三步。附近有车却没收到计划时，会先等一步。公共占用表防止同时抢占格子，僵持时优先放行一台。实线是走过的路，虚线是计划，青色脉冲是消息。">Each square is one meter. A shortest-path planner penalizes the next three cells advertised by higher-priority neighbors. Nearby robots wait one step without updates. Shared cell reservations prevent conflicts. A tie-breaker can let one robot through first. Solid lines show trails, dashes show plans, cyan pulses show messages.</p>
+    </details>
+    <p class="fine" data-cn="独立教学模拟，不展示 WHISPER 实验结果。">Teaching simulation, independent of WHISPER’s experiments.</p>
+  </div>
+</div>
+<script src="lab/paper.js?v=studio8" defer></script>
 </body>
 </html>
 

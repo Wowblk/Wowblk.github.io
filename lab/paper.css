@@ -1,0 +1,18 @@
+@media (prefers-reduced-motion:no-preference){
+  .to-paper .glass,.to-paper .mini,.to-paper header,.to-paper footer,.to-paper #workshop,
+  .from-paper .glass,.from-paper .mini,.from-paper header,.from-paper footer{opacity:0;pointer-events:none;transition:opacity .16s}
+  body .pageSheet{position:fixed;inset:0;z-index:20;pointer-events:none;display:grid;place-items:center;background:#fbfaf6}
+  .pageSheet img{width:min(58vw,70vh);mix-blend-mode:multiply}
+  .to-paper .pageSheet{animation:unfold .45s .14s cubic-bezier(.27,.78,.33,1) both}
+  .from-paper .pageSheet{animation:unfold .51s cubic-bezier(.21,.57,.47,1) reverse both}
+  .paper-in .intro>*:not(.robots){animation:rise .51s .1s ease-out both}
+  .paper-in .intro .bio{animation-delay:.22s}
+  .paper-in main>section{animation:rise .51s .32s ease-out both}
+  .paper-out .pageSheet{animation:paint .36s both}
+  .paper-in .pageSheet{animation:paint .47s reverse both}
+  .paper-in .robots,.paper-out .robots{opacity:0}
+  @keyframes unfold{from{opacity:0;clip-path:polygon(62% 83%,85% 77%,96% 90%,72% 96%)}to{opacity:1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+  @keyframes rise{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+  @keyframes paint{from{background:#fbfaf600}to{background:#fbfaf6}}
+}
+@media(prefers-reduced-motion:reduce){.pageSheet{display:none}}

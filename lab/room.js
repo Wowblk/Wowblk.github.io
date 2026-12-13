@@ -3,7 +3,10 @@ import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
-export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeNav}){
+import {miniatures} from './miniatures.js'
+import {waterfront} from './window.js'
+
+export async function start({lab,$,body,phone,reduced,go,boot,zoom,view,text,activeNav}){
   const room=$('.scene'),glass=$('.glass'),tip=$('#objectTip')
   const canvas=document.createElement('canvas')
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'low-power'})
@@ -85,21 +88,42 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
     stage.environment=environment
     stage.environmentIntensity=.57
   }
-  stage.add(new T.HemisphereLight(0xb4ceff,0xffad88,.34))
+  const skyfill=new T.HemisphereLight(0xb4ceff,0xffad88,.34);stage.add(skyfill)
   const key=put(stage,new T.DirectionalLight(0xf8ded6,1.02),-5,8,5)
   key.castShadow=true
   key.shadow.mapSize.setScalar(phone.matches?1024:2048)
   Object.assign(key.shadow.camera,{left:-10,right:10,bottom:-7,top:7,near:.12,far:28})
   key.shadow.camera.updateProjectionMatrix()
   key.shadow.normalBias=.016;key.shadow.bias=-.00019;key.shadow.radius=3
-  put(stage,new T.DirectionalLight(0x6196ff,1.42),8,7,-4)
-  point(stage,.1,-.84,1,0x2466ff,7.5,7)
-  point(stage,-6,.3,-1.65,0x2287ff,14,5)
+  const rim=put(stage,new T.DirectionalLight(0x6196ff,1.42),8,7,-4)
+  const monitorLight=point(stage,.1,-.57,1.37,0x3987ff,10,7)
+  const windowLight=point(stage,-6,.3,-1.65,0x2287ff,14,5)
   point(stage,-4.4,.24,3.8,0xffab72,5.8,7)
 
   // A distant skyline, individual light trails, and rain on a nearer window.
+  // Water beads sample the skyline through a small spherical normal.
   const skyline=flat(0x99b8e3,city)
-  skyline.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>', 'diffuseColor *= texture2D(map, vMapUv, 1.05);')}
+  const skyImage=texture(2400,1350,()=>{})
+  const pane={value:1},clock={value:0},frost={value:0}
+  skyline.onBeforeCompile=s=>{
+    s.uniforms.wet=pane;s.uniforms.seconds=clock;s.uniforms.frost=frost
+    s.fragmentShader='uniform float wet,seconds,frost;\n'+s.fragmentShader.replace('#include <map_fragment>', `
+      vec2 uv=vMapUv;
+      vec2 cells=vec2(93.0,52.0);
+      vec2 cell=floor(uv*cells);
+      float noise=fract(sin(dot(cell,vec2(31.4,71.7)))*2131.133);
+      vec2 d=fract(uv*cells)-vec2(.32+.34*noise,.5+.27*sin(noise*196.+seconds*.24));
+      d.y*=.78;
+      float radius=.06+.095*noise;
+      float drop=wet*step(.47,noise)*(1.-smoothstep(radius*.75,radius,length(d)));
+      float crystal=fract(sin(dot(floor(uv*vec2(1500.,900.)),vec2(37.2,19.4)))*1627.2);
+      float chill=frost*smoothstep(.35,.461,abs(uv.x-.5)+crystal*.013+sin(uv.y*27.)*.011+sin(uv.y*137.)*.004);
+      vec3 behind=texture2D(map,uv+d*.067*drop, .9-drop+chill*2.2).rgb;
+      behind=mix(behind,vec3(.78,.9,1.),chill*(.15+.3*crystal));
+      diffuseColor.rgb*=behind*(1.+drop*.55);
+      diffuseColor.rgb+=vec3(.4,.63,.87)*drop*smoothstep(.4,.85,-d.y/radius)*.49;
+    `)
+  }
   sheet(stage,skyline,0,2.12,-9,31.6,17.8)
   for(const s of [1,-1])sheet(stage,skyline,31.6*s,2.12,-9,31.6,17.8)
   const street=group(stage,0,-1.30,-8.83)
@@ -129,10 +153,60 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
     box(stage,charcoal,s*11.95,.5,9,.25,22,27)
     box(stage,black,s*11.72,-1.66,7,.25,.36,22)
   }
+  const flecks=new T.BufferGeometry(),flakeCount=400
+  const ice=new Float32Array(flakeCount*3)
+  flecks.setAttribute('position',new T.BufferAttribute(ice,3))
+  const snow=new T.Points(flecks,new T.PointsMaterial({color:0xe2f4ff,map:glow,transparent:true,size:.132,depthWrite:false}))
+  snow.frustumCulled=false;stage.add(snow)
+  const dustGeo=new T.BufferGeometry(),dustArray=new Float32Array(66*3)
+  dustGeo.setAttribute('position',new T.BufferAttribute(dustArray,3))
+  const motes=new T.Points(dustGeo,new T.PointsMaterial({color:0xffcf8e,map:glow,transparent:true,size:.041,opacity:.77,depthWrite:false,blending:T.AdditiveBlending}))
+  motes.frustumCulled=false;stage.add(motes)
+  const weatherLight={
+    dawn:[0xffece7,1.82,0xffba89,1.53,0xd2dfff,.63,0xffeddd],
+    day:[0xfff5e6,2.33,0xa9deff,1.81,0xddeeff,.93,0xffffff],
+    dusk:[0xffbc91,1.27,0xff7135,2.48,0xc7b1fa,.41,0xffecdb],
+    night:[0xf8ded6,1.02,0x6196ff,1.42,0xb4ceff,.34,0x99b8e3],
+    snow:[0xd7eeff,1.41,0x97b3fa,2.18,0xc9e6ff,.7,0xe6f2ff]
+  }
+  let climate=''
+  function atmosphere(t){
+    if(climate!==lab.weather){
+      climate=lab.weather
+      const night=climate==='night'
+      if(!night){
+        const c=skyImage.image
+        waterfront(c.getContext('2d'),c.width,c.height,climate);skyImage.needsUpdate=true
+      }
+      skyline.map=night?city:skyImage
+      const [kc,ki,rc,ri,hc,hi,sky]=weatherLight[climate]
+      skyline.color.set(sky);key.color.set(kc);key.intensity=ki
+      rim.color.set(rc);rim.intensity=ri;skyfill.color.set(hc);skyfill.intensity=hi
+      street.visible=rainfall.visible=night;lights.forEach(o=>o.visible=night)
+      pane.value=night?1:0;snow.visible=climate==='snow';frost.value=snow.visible?1:0
+      windowLight.color.set(night?0x2287ff:rc);windowLight.intensity=night?14:18
+      monitorLight.intensity=night?11:6
+      reflectedOnce=false
+    }
+    clock.value=t
+    if(snow.visible){
+      for(let i=0;i<flakeCount;i++){
+        const [u,v,s]=drops[i]
+        ice.set([u+.26*Math.sin(t*.85+i),7-(v+t*(s*.43+.41))%9,-4.77-.79*s],3*i)
+      }
+      flecks.attributes.position.needsUpdate=true
+    }
+    motes.material.opacity=.84*lampLevel
+    for(let i=0;i<66;i++){
+      const [u,v,s]=drops[i]
+      dustArray.set([5.24+u*.16+.19*Math.cos(t*.47+i),2.88-((v+t*.09*s)%3.8),.2+s*.72],3*i)
+    }
+    dustGeo.attributes.position.needsUpdate=true
+  }
   // A rough lacquered surface. Project a low-resolution mirror image onto the actual plane.
   walnut.colorSpace=T.SRGBColorSpace;walnut.anisotropy=4
   const wood=mat(0xe8ab80,.09,.495,walnut)
-  wood.bumpMap=walnut;wood.bumpScale=.63
+  wood.bumpMap=walnut;wood.bumpScale=.79;wood.roughnessMap=walnut;wood.roughness=.81
   const table=sheet(stage,wood,0,F,2.5,24,13)
   walnut.repeat.set(1.2,1.215)
   walnut.wrapS=walnut.wrapT=T.MirroredRepeatWrapping
@@ -380,7 +454,28 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
   box(head,white,0,0,0,1.21,.561,.563,.105)
   box(head,black,0,0,.266,1.097,.457,.118,.07)
   line(head,alloy,.021,[[-.43,.19,-.1],[-.44,.41,-.12],[-.54,.68,-.18]])
-  orb(head,amber,-.54,.68,-.18,.051)
+  const antenna=flat(0xffc26a)
+  orb(head,antenna,-.54,.68,-.18,.051)
+  const charge=halo(head,-.54,.68,-.18,.37,0x67ffe0,.01)
+  for(const s of [-1,1]){
+    cyl(rover,alloy,s*.527,.767,.537,.052,.067,'y',.052,6)
+    box(rover,black,s*.527,.803,.537,.072,.009,.012)
+    line(rover,s<0?red:alloy,.012,[[s*.386,.72,-.54],[s*.48,.92,-.43],[s*.29,1.021,-.21],[0,.936,.12]])
+    for(const z of [-.56,.56]){
+      cyl(rover,alloy,s*.739,.334,z,.089,.224,'x')
+      ring(rover,brass,s*.69,.334,z,.103,.016).rotation.y=half
+      for(let j=0;j<8;j++){
+        const u=j*PI/4
+        box(rover,alloy,s*1.078,.345+.167*Math.sin(u),z+.167*Math.cos(u),.017,.019,.069).rotation.x=-u
+      }
+    }
+  }
+  const nameplate=texture(320,76,(c,w,h)=>{
+    c.fillStyle='#273149';c.fillRect(0,0,w,h)
+    c.fillStyle='#ffdf9c';c.font='700 42px monospace';c.letterSpacing='5px';c.fillText('WHISPER',20,54)
+    for(let k=0;k<5;k++)c.fillRect(258+k*8,13,k%2?2:5,48)
+  })
+  sheet(rover,flat(0xffffff,nameplate),0,.627,.748,.596,.139)
   for(const s of [-1,1]){
     cyl(head,alloy,s*.601,.005,0,.147,.068,'x')
     cyl(head,brass,s*.641,.005,0,.09,.022,'x')
@@ -414,7 +509,8 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
     pv.setX(n,x*(.954+y*.26));pv.setZ(n,pv.getZ(n)-x*x*.11)
   }
   touch.computeVertexNormals()
-  mesh(pad,touch,white,0,.347,.271)
+  const touchButton=group(pad,0,.347,.271);touchButton.name='game'
+  mesh(touchButton,touch,white)
   const sticks=[]
   for(const s of [-1,1]){
     const handle=group(pad,s*.777,-.089,0)
@@ -470,7 +566,7 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
   }
 
   // A notebook with a plotted trajectory and a turned aluminium pen.
-  const book=group(stage,2.941,F+.022,4.072);book.rotation.y=.24;book.name='nav2'
+  const book=group(stage,2.941,F+.022,4.072);book.rotation.y=.24;book.name='notebook'
   pool(book,0,-.02,0,4.4,3.1)
   box(book,black,0,.01,0,2.9,.052,1.84,.021)
   const graph=texture(896,550,(c,w,h)=>{
@@ -507,7 +603,7 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
     const page=mesh(book,leaf,i===5?paper:mat(i%2?0xc9ad89:0xf4e2c4),0,.05+i*.013,(i-5)*-.011)
     page.rotation.x=-half
   }
-  const pen=group(book,.739,.192,.246);pen.rotation.y=1.14
+  const pen=group(book,.739,.192,.246);pen.rotation.y=1.14;pen.name='notebook'
   pool(pen,0,-.046,-.01,.29,1.99,.74)
   cyl(pen,black,0,0,0,.051,1.315,'z');cyl(pen,silver,0,0,.67,.054,.1,'z')
   cyl(pen,brass,0,0,-.747,.01,.19,'z',.051)
@@ -533,7 +629,7 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
   const signal=halo(scope,-.4,0,.714,1.22,0x1ce0db,.125)
   const powerLed=flat(0xf8a440)
   const plot=(t,live)=>{
-    const frame=live?Math.floor(t*12):0
+    const frame=lab.seen?1000+lab.paint:live?Math.floor(t*12):0
     if(lastSweep===frame)return
     lastSweep=frame
     const c=trace
@@ -541,6 +637,16 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
     c.strokeStyle='#164047';c.lineWidth=2;c.beginPath()
     for(let i=0;i<15;i++){c.moveTo(i*31,0);c.lineTo(i*31,244);c.moveTo(0,i*31);c.lineTo(432,i*31)}
     c.stroke()
+    if(lab.seen){
+      c.drawImage($('#monitorWave'),0,31,432,169)
+      c.fillStyle='#82ffda';c.font='bold 23px monospace'
+      c.fillText('TX    '+lab.S.packets+'          '+lab.S.time.toFixed(1)+' s',11,27)
+      c.fillStyle='#ffb679';c.fillText('RX    '+lab.S.received+'          '+(lab.playing?'RUN':'HOLD'),11,231)
+      powerLed.color.set(lab.playing?0x6affda:0xf8a440)
+      signal.material.opacity=lab.S.events.some(e=>lab.S.time-e.sent<.18)?.43:.13
+      raster.needsUpdate=true
+      return
+    }
     c.lineWidth=3
     for(let i=0;i<2;i++){
       c.beginPath()
@@ -587,7 +693,7 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
   cyl(scope,rubber,.32,-.163,.77,.058,.208,'z')
   line(scope,rubber,.024,[[.32,-.163,.78],[.327,-.212,.943],[.12,-.421,1.03],[-.48,-.606,1.13],[-1.42,-.652,1.24],[-1.87,-.56,.37]])
   line(stage,black,.042,[[-7,F+.05,2.5],[-5.2,F+.08,2.26],[-4.3,F+.08,3.87],[-6,F+.08,4],[-7.2,F+.05,2.62]])
-  const reel=group(stage,3.54,F,1.82)
+  const reel=group(stage,3.54,F,1.82);reel.name='reel'
   pool(reel,0,0,0,1.34,1.31)
   for(const y of [.045,.412])cyl(reel,brass,0,y,0,.265,.042)
   for(let i=0;i<14;i++)cyl(reel,silver,0,.075+.024*i,0,.212,.021)
@@ -623,12 +729,28 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
   })
   // The moving objects have their own soft contact shadows.
   for(const g of [pad,head])g.traverse(o=>o.castShadow=false)
+  const updateBoard=miniatures({lab,book,box,group,cyl,flat,mat,texture,mesh,pool,sheet,pen,scene:stage,camera,V})
+  const tableView=$('#tableView')
+  let onBoard=false,arrivedAt=0,trailFrame=-1
+  const cleanPage=document.createElement('canvas')
+  cleanPage.width=896;cleanPage.height=550
+  cleanPage.getContext('2d').drawImage(graph.image,0,0)
+  function traceNotebook(){
+    if(!lab.seen||lab.paint===trailFrame)return
+    trailFrame=lab.paint
+    const c=graph.image.getContext('2d')
+    c.drawImage(cleanPage,0,0);c.fillStyle='#f0dbba';c.fillRect(19,84,410,403)
+    c.drawImage($('#map2D'),27,115,395,274)
+    c.fillStyle='#513d45';c.font='italic 27px Georgia'
+    c.fillText('t = '+lab.S.time.toFixed(1)+' s     /     '+lab.S.arrived+' of '+lab.S.bots.length,46,451)
+    graph.needsUpdate=true
+  }
   let reflectedOnce=false,oldLamp=true
   const pointer=new T.Vector2(),ray=new T.Raycaster()
   const labels={
-    scope:['Rain sound','雨声'],
+    scope:['Sound','声音'],notebook:['Robot playground','多机器人实验场'],game:["Play Don't Shout!","玩 Don't Shout!"],
     console:['Power on · Research library','开机 · 研究库'],lamp:['Desk lamp','台灯'],reader:['Reading view','阅读模式'],
-    pad:['Spin controller','旋转手柄'],robot:['Wake rover · Motion illustration','唤醒机器人 · 路径示意'],
+    pad:['Spin controller','旋转手柄'],robot:['Whisper · Robot lab','Whisper · 实验场'],
     nav0:['About','简介'],nav1:['Research library','研究库'],nav2:['Notes','笔记'],nav3:['Contact','联系']
   }
   let turning=-10,spin=-10,time=0,mx=0,my=0,x=0,y=0,lens=1,prev=0,lastFrame=0,lampLevel=1
@@ -641,6 +763,7 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
       if(object.isSprite||object.material.transparent)continue
       let target=object
       while(target&&!target.name)target=target.parent
+      if(target?.name==='reel')return ''
       if(target?.name)return target.name.replace('box','nav')
     }
     return ''
@@ -752,27 +875,33 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
     camera.lookAt(aim)
   }
   document.addEventListener('pointermove',e=>{
-    if(station>=0)return
+    if(station>=0||lab.active)return clearTip()
     if(phone.matches||e.pointerType==='touch'||!body.classList.contains('webgl'))return
     mx=e.clientX/innerWidth*2-1;my=1-e.clientY/innerHeight*2
     if(e.target!==canvas||body.classList.contains('reader'))return clearTip()
     const id=hit(e)
     canvas.style.cursor=id==='monitor'?'zoom-in':id?'pointer':''
     if(!labels[id]){tip.hidden=true;return}
-    tip.textContent=text(...labels[id]);tip.hidden=false
+    tip.textContent=id==='scope'&&(lab.seen||phone.matches)?text('Inspect signal','查看波形'):text(...labels[id]);tip.hidden=false
     tip.style.left=Math.max(12+tip.offsetWidth/2,Math.min(innerWidth-tip.offsetWidth/2-12,e.clientX))+'px'
     tip.style.top=Math.max(65,e.clientY-5)+'px'
   },{passive:true})
   canvas.addEventListener('pointerleave',clearTip)
   canvas.addEventListener('click',e=>{
-    if(station>=0)return
+    if(station>=0||lab.active)return
     const id=hit(e)
     clearTip()
     if(id==='monitor')phone.matches?glass.scrollIntoView({behavior:reduced.matches?'instant':'smooth'}):zoom()
     if(id==='console'){boot();turning=-10}
-    if(id==='scope')phone.matches?visit(1):$('#audio').click()
+    if(id==='scope')phone.matches||lab.seen?visit(1):$('#audio').click()
     if(id==='pad')spin=time
-    if(id==='robot'){turning=time;go(4)}
+    if(id==='game')lab.open(true)
+    if(id==='notebook')lab.open(false)
+    if(id==='robot'){
+      turning=time
+      const hash=location.hash
+      setTimeout(()=>{if(location.hash===hash&&station<0&&!lab.active&&!body.classList.contains('reader'))lab.open(false)},reduced.matches?0:315)
+    }
     if(id==='lamp')$('.lamp').click()
     if(id==='reader')view()
     if(id.startsWith('nav'))go(+id.slice(-1))
@@ -780,22 +909,79 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
   let stopped=false,dirty=true
   const fallback=()=>{
     leave(false);stopped=true;body.classList.remove('webgl');clearTip()
-    canvas.remove();glass.style.removeProperty('--dy');glass.style.removeProperty('--lens')
+    canvas.remove();lab.redraw();glass.style.removeProperty('--dy');glass.style.removeProperty('--lens')
   }
   canvas.addEventListener('webglcontextlost',fallback)
   const resize=()=>{
     if(body.classList.contains('reader')||stopped)return
-    const w=Math.ceil(Math.min(phone.matches?956:2230,room.offsetWidth*Math.min(1.6,devicePixelRatio)))
-    const aspect=station>=0&&canvas.clientWidth?canvas.clientHeight/canvas.clientWidth:H/W
+    const w=Math.ceil(Math.min(phone.matches?1200:2230,(onBoard?tableView:room).offsetWidth*Math.min(1.7,devicePixelRatio)))
+    const aspect=(onBoard||station>=0)&&canvas.clientWidth?canvas.clientHeight/canvas.clientWidth:H/W
     const h=Math.round(w*aspect)
     if(canvas.width!==w||canvas.height!==h)render.setSize(w,h,false)
     dirty=true
   }
-  if(window.ResizeObserver)new ResizeObserver(resize).observe(room)
+  if(window.ResizeObserver){
+    const observer=new ResizeObserver(resize);observer.observe(room);observer.observe(tableView)
+  }
   addEventListener('resize',resize,{passive:true})
   const ease=(v,n,s)=>v+(n-v)*s
+  let lastAttention=performance.now(),celebration=-10,success=-1
+  const attention=()=>{lastAttention=performance.now()}
+  for(const type of ['pointermove','keydown','pointerdown'])document.addEventListener(type,attention,{passive:true})
+  function act(t,still,step){
+    const age=time-turning,wake=still?0:Math.max(0,1-age/2.4)
+    const night=lab.weather==='night'
+    const sleepy=!still&&station<0&&!lab.active&&performance.now()-lastAttention>(night?23000:36000)
+    const observing=activeNav()===1||lab.active
+    if(lab.celebrate!==success&&!lab.active){
+      success=lab.celebrate;celebration=time
+    }
+    const phase=Math.min(1,(time-celebration)/1.49)
+    const happy=still?0:Math.sin(PI*phase)**2
+    rover.rotation.y=-.53+(still?0:PI*2*phase*phase*(3-2*phase))
+    const recoil=age<.7&&!still?Math.sin(PI*age/.7)**2:0
+    rover.position.z=.035-recoil*.121
+    rover.position.x=.065*recoil
+    const tilt=station===0?.64+yaw*.57:observing?1.48:.75+mx*.53
+    head.rotation.y=ease(head.rotation.y,still?.74:tilt+Math.sin(age*6.4)*wake*.57,step)
+    head.rotation.x=ease(head.rotation.x,sleepy?.32:still?-.05:-.073-wake*.27-happy*.16-(observing?.102:my*.23)+Math.sin(t*1.51)*.031,step)
+    head.rotation.z=ease(head.rotation.z,sleepy?-.13:still?0:Math.sin(t*3.19)*wake*.21+happy*.19,step)
+    eyes.forEach((e,i)=>{
+      e.scale.y=ease(e.scale.y,sleepy||t%5.21>5.02?.011:.078+wake*.038+happy*.016,step)
+      e.scale.x=sleepy?.084:.054
+      e.position.x=(i?1:-1)*.276+(still||sleepy?0:mx*.032)
+    })
+    eyeGlow.forEach(e=>e.material.opacity=sleepy?.02:.34+.62*wake+.41*happy)
+    antenna.color.set(sleepy&&night?0x61ffd5:lab.S.complete?0x92ffd2:0xffc26a)
+    charge.material.opacity=sleepy&&night?.42+.35*Math.sin(t*2.15):.01
+  }
   function animate(delta){
     const still=reduced.matches,zoomed=body.classList.contains('zoomed')
+    const paperMode=body.classList.contains('to-paper')||body.classList.contains('from-paper')
+    if(onBoard!==lab.active){
+      onBoard=lab.active
+      if(onBoard){
+        clearTip();tableView.append(canvas);arrivedAt=time
+        graph.image.getContext('2d').drawImage(cleanPage,0,0);graph.needsUpdate=true
+        face.visible=true;canvas.style.cursor=''
+      }else{
+        room.insertBefore(canvas,glass);camera.up.set(0,1,0);camera.rotation.set(0,0,0)
+        face.visible=false;trailFrame=-1;reflectedOnce=false
+      }
+      resize();lab.redraw()
+    }
+    if(onBoard||paperMode){
+      if(!climate)atmosphere(0)
+      pad.visible=!onBoard;reel.visible=!onBoard;padShadow.visible=!onBoard
+      camera.clearViewOffset();camera.aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);camera.updateProjectionMatrix()
+      updateBoard(delta,still,!still&&(paperMode||time-arrivedAt<.76),paperMode)
+      if(station<0)face.visible=true
+      render.render(stage,camera);return
+    }
+    pad.visible=reel.visible=padShadow.visible=true
+    updateBoard(delta,still,false)
+    if(station<0&&face.visible){camera.up.set(0,1,0);camera.rotation.set(0,0,0);face.visible=false}
+    traceNotebook()
     const pan=still||phone.matches||zoomed?0:1
     const t=still?0:time,step=still?1:1-Math.exp(-delta*7)
     x=ease(x,mx*.66*pan,step);y=ease(y,my*.28*pan,step)
@@ -815,6 +1001,7 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
       glass.style.setProperty('--lens',lens)
       prev=shift
     }
+    atmosphere(t)
     for(let i=0;i<cars.length;i++){
       const {pos,speed}=cars[i]
       carCoords.setX(i,((pos+t*speed)%31+31)%31-15.5)
@@ -843,11 +1030,13 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
     padShadow.material.opacity=1-lift*.82
     const n=activeNav()
     keyLights.forEach((l,i)=>l.material.opacity=i===n?.81:.05)
-    const age=time-turning,wake=still?0:Math.max(0,1-age/3.6)
-    head.rotation.y=.73+(station===0?yaw*.59:x*.32)+Math.sin(age*4.4)*wake*1.08
-    head.rotation.x=-.06-wake*.21+Math.sin(t*1.5)*.025
-    eyes.forEach(e=>e.scale.y=t%5.2>5?.009:.071+wake*.04)
-    eyeGlow.forEach(e=>e.material.opacity=.27+.7*wake)
+    act(t,still,step)
+    if(lab.seen){
+      const b=lab.S.bots[0],d=b.dir
+      sticks[0].rotation.x=b.done?0:d===13?.19:d===-13?-.19:0
+      sticks[0].rotation.y=b.done?0:d===1?.19:d===-1?-.19:0
+      strip.color.set(lab.S.complete?0x5affbf:lab.playing?0x56ddff:0xffad5e)
+    }
     const lit=!body.classList.contains('dim')
     if(!reflectedOnce||(oldLamp!==lit&&Math.abs(lampLevel-Number(lit))<.02)){
       capture();reflectedOnce=true;oldLamp=lit
@@ -860,8 +1049,8 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
   function loop(now){
     if(stopped)return
     requestAnimationFrame(loop)
-    if(!visible||body.classList.contains('reader')||document.hidden)return
-    const state=[body.className,activeNav(),reduced.matches,$("#audio").getAttribute("aria-pressed")].join()
+    if((!visible&&!lab.active&&!onBoard)||body.classList.contains('reader')||document.hidden)return
+    const state=[body.className,activeNav(),reduced.matches,lab.weather,lab.top,lab.paint,$("#audio").getAttribute("aria-pressed")].join()
     if(!dirty&&((reduced.matches&&state===lastState)||now-lastFrame<(phone.matches?50:32)))return
     dirty=false;lastState=state
     const delta=Math.min(.16,(now-lastFrame)*.001)
@@ -870,6 +1059,7 @@ export async function start({$,body,phone,reduced,go,boot,zoom,view,text,activeN
   }
   canvas.className='world';canvas.setAttribute('aria-hidden','true')
   room.insertBefore(canvas,glass)
+  camera.position.set(0,.61,Z)
   resize();animate(.001)
   if(stopped||gl.isContextLost()){fallback();return null}
   body.classList.add('webgl')
