@@ -16,7 +16,7 @@ function select(i,focus=false){
   covers.forEach((a,n)=>a.classList.toggle('selected',chosen===n));
   $('#position').textContent='0'+(chosen+1)+' / 03';
   $('#open').href=covers[chosen].href;
-  $('#open').textContent=text(['Explore project →','Research interests →','Read notes →'][chosen],['查看项目 →','研究方向 →','阅读笔记 →'][chosen]);
+  $('#open').textContent=text(['Explore project →','Research interests →','Read notes →'][chosen],['查看项目 →','研究方向 →','查看微言微语 →'][chosen]);
   if(focus)covers[chosen].focus({preventScroll:true});
 }
 covers.forEach((a,i)=>{
@@ -51,7 +51,7 @@ function back(){
   else go(0);
 }
 const names=['About','Research','Notes','Contact'];
-const labels=['简介','研究','笔记','联系'];
+const labels=['简介','研究','微言微语','联系'];
 names.forEach((n,i)=>{
   const b=document.createElement('button');
   b.tabIndex=-1;
